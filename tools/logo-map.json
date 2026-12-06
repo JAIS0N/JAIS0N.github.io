@@ -96,7 +96,11 @@
     "yahoo": "fa:yahoo#6001d2",
     "jupyter": "si:Jupyter",
     "cloudfronts": "lc:cloud#0078d4",
-    "icici-lombard": "si:Icicibank"
+    "icici-lombard": "si:Icicibank",
+    "chrome": "lg:chrome",
+    "tailwind": "lg:tailwindcss-icon",
+    "sqlalchemy": "si:Sqlalchemy",
+    "vite": "lg:vitejs"
   },
   "names": {
     "CSULB research": "csulb",
@@ -230,6 +234,12 @@
     "Spring Boot": "spring",
     "RabbitMQ": "rabbitmq",
     "Zod": "zod",
-    "yfinance": "yahoo"
+    "yfinance": "yahoo",
+    "Chrome MV3": "chrome",
+    "Chrome Extension": "chrome",
+    "Tailwind CSS": "tailwind",
+    "SQLAlchemy": "sqlalchemy",
+    "Vite": "vite",
+    "pytest": "pytest"
   }
 }

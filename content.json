@@ -718,6 +718,23 @@
   ],
   "projects": [
     {
+      "repo": "jobtracker",
+      "name": "JobTracker",
+      "tags": [
+        "backend"
+      ],
+      "description": "A Chrome extension and dashboard that spots job postings on 8 sites, from LinkedIn to Workday, and saves them in one click. It catches the same job posted on different sites, tracks applications on a drag-and-drop Kanban board, and charts your funnel and response rate.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Chrome MV3",
+        "FastAPI",
+        "SQLAlchemy",
+        "pytest",
+        "Docker"
+      ]
+    },
+    {
       "repo": "llama3-finetuning-and-evaluation",
       "name": "Llama 3 fine-tuning and evaluation",
       "tags": [
