@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;src:url(/assets/fonts/bricolage-grotesque.woff2);font-weight:200 800}
+@font-face{font-family:M;src:url(/assets/fonts/plex-mono-400.woff2)}
+html,body{margin:0}
+body{width:1200px;height:630px;background:#eef1f4;color:#13202e;font-family:B;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;padding:72px 76px;box-sizing:border-box;align-items:center}
+.mark{width:56px;height:47px;background:#13202e;-webkit-mask:url(/logo.svg) center/contain no-repeat;margin-bottom:34px}
+.name{font-size:30px;font-weight:600;color:#566475;margin:0 0 14px}
+h1{font-size:58px;line-height:1.02;letter-spacing:-.03em;font-weight:720;margin:0}
+.url{margin-top:30px;font-size:24px;color:#2447d6;font-weight:600}
+.panel{background:#fff;border:1px solid #d3dae2;border-radius:18px;padding:26px 24px;font-family:M;font-size:16px;box-shadow:0 18px 40px -18px rgba(19,32,46,.25)}
+.row{display:grid;grid-template-columns:86px 1fr;padding:14px 0;border-bottom:1px solid #d3dae2}
+.row:last-child{border-bottom:0}
+.a{color:#566475}.t{position:relative;height:14px}
+.b{position:absolute;top:0;height:100%;border-radius:3px}
+.n{grid-column:2;margin-top:8px}
+</style></head><body>
+<div>
+  <div class="mark"></div>
+  <p class="name">Jaison Felix Menezes</p>
+  <h1>I build AI systems that catch their own failures, and the platforms underneath them.</h1>
+  <p class="url">jais0n.github.io</p>
+</div>
+<div class="panel">
+  <div class="row"><span class="a">agent-a</span><span class="t"><span class="b" style="left:0;width:32%;background:#c8322f"></span></span><span class="n" style="color:#c8322f">✕ read-only directory</span></div>
+  <div class="row"><span class="a" style="color:#2447d6">pfti</span><span class="t"><span class="b" style="left:34%;width:12%;background:#2447d6"></span></span><span class="n" style="color:#2447d6">signature stored</span></div>
+  <div class="row"><span class="a">agent-b</span><span class="t"><span class="b" style="left:51%;width:14%;background:repeating-linear-gradient(-45deg,#a86d0f 0 4px,#d9b67a 4px 8px)"></span></span><span class="n" style="color:#a86d0f">held once: peer failed here</span></div>
+  <div class="row"><span class="a">agent-b</span><span class="t"><span class="b" style="left:71%;width:26%;background:#17806a"></span></span><span class="n" style="color:#17806a">✓ 200 ok</span></div>
+</div>
+</body></html>

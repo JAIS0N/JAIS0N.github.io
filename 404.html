@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Jaison Felix Menezes</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main class="wrap" style="min-height:100vh;display:grid;align-content:center;gap:1.25rem;max-width:760px">
+  <p style="font-family:var(--mono);color:var(--fail)">GET <span id="path">/</span> → 404</p>
+  <h1 class="hero__headline" style="max-width:none">This page doesn't exist.</h1>
+  <p class="hero__intro">The link may be out of date, or the address has a typo. Everything on this site lives on the home page.</p>
+  <p class="hero__actions"><a class="btn btn--primary" href="/">Go to the home page</a> <a class="btn" href="/#work">See selected work</a></p>
+</main>
+<script>document.getElementById("path").textContent = location.pathname;</script>
+</body>
+</html>

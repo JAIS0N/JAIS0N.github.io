@@ -1,408 +1,1026 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jaison Felix Menezes | Software Engineer • Backend & Distributed Systems • Data & ML</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaison Felix Menezes | AI, platform and data engineer</title>
+<meta name="description" content="Jaison Felix Menezes builds reliable AI agents, observability tooling, and data platforms. AI researcher at CSULB; previously Ancestry, Amazon, ICICI Lombard and CloudFronts.">
+<link rel="canonical" href="https://jais0n.github.io/">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1823" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 
-  <!-- Primary SEO -->
-  <meta name="description" content="Portfolio of Jaison Felix Menezes — Software Engineer focused on backend, distributed systems, and ML. Explore experience at Amazon, ICICI Lombard, CloudFront, projects, skills, and contact." />
-  <link rel="canonical" href="https://jais0n.github.io/" />
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jaison Felix Menezes">
+<meta property="og:description" content="I build AI systems that catch their own failures, and the platforms underneath them.">
+<meta property="og:url" content="https://jais0n.github.io/">
+<meta property="og:image" content="https://jais0n.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jaison Felix Menezes: I build AI systems that catch their own failures, and the platforms underneath them.">
+<meta name="twitter:card" content="summary_large_image">
 
-  <!-- Open Graph / Twitter -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Jaison Felix Menezes | Software Engineer" />
-  <meta property="og:description" content="Software Engineer • Backend & Distributed Systems • Data & ML" />
-  <meta property="og:url" content="https://jais0n.github.io/" />
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/33517135?v=4" />
-  <meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 
-  <!-- Icons -->
-  <link rel="icon" href="/favicon.ico">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='180'>J</text></svg>"> 
-
-  <!-- Schema.org Person + WebSite -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Jaison Felix Menezes",
-    "jobTitle": "Software Engineer",
-    "url": "https://jais0n.github.io/",
-    "email": "mailto:jaisonfelix.menezes01@student.csulb.edu",
-    "sameAs": [
-      "https://github.com/JAIS0N",
-      "https://www.linkedin.com/in/jaisonmenezes/"
-    ],
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "California State University, Long Beach"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "url": "https://jais0n.github.io/",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://jais0n.github.io/?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
-  }
-  </script>
-
-  <!-- Fonts / Icons -->
-  <script defer src="https://kit.fontawesome.com/fa62c117c7.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="styles.css" />
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=mxbi4k64">
+<script>
+  // Set the theme before first paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = "light"; }
+    document.documentElement.classList.add("js");
+  })();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jaison Felix Menezes","url":"https://jais0n.github.io/","email":"mailto:menezesjaison@gmail.com","jobTitle":"AI Researcher","worksFor":{"@type":"CollegeOrUniversity","name":"California State University, Long Beach"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"California State University, Long Beach"},{"@type":"CollegeOrUniversity","name":"University of Mumbai"}],"address":{"@type":"PostalAddress","addressLocality":"Long Beach","addressRegion":"CA","addressCountry":"US"},"sameAs":["https://github.com/JAIS0N","https://www.linkedin.com/in/jaisonmenezes","https://leetcode.com/u/menezesjaison/"],"knowsAbout":["Multi-agent LLM systems","Observability","MLOps","Data engineering","Retrieval-augmented generation"]}</script>
 </head>
-<body class="dark" id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <header>
-    <div class="container nav" role="navigation" aria-label="Primary">
-
-    <a href="#top" class="brand" aria-label="Home">
-      <img
-        id="site-logo"
-        src="logo.svg"
-        alt="Home"
-        class="site-logo"
-      >
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__inner">
+    <a href="#top" class="brand" aria-label="Jaison Felix Menezes, back to top">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Jaison Felix Menezes</span>
     </a>
-      <ul class="nav__list" id="nav-list">
-        <li><a href="#experience" class="link link--nav">Experience</a></li>
-        <li><a href="#projects" class="link link--nav">Projects</a></li>
-        <li><a href="#skills" class="link link--nav">Skills</a></li>
-        <li><a href="#education" class="link link--nav">Education</a></li>
-        <li><a href="#leadership" class="link link--nav">Leadership</a></li>
-        <li><a href="#contact" class="link link--nav">Contact</a></li>
+    <nav aria-label="Sections">
+      <ul class="nav" id="nav">
+        <li><a href="#work" data-nav="work">Work</a></li><li><a href="#experience" data-nav="experience">Experience</a></li><li><a href="#projects" data-nav="projects">Projects</a></li><li><a href="#about" data-nav="about">About</a></li><li><a href="#contact" data-nav="contact">Contact</a></li>
       </ul>
-      <div class="nav__actions">
-        <button class="btn-icon" id="theme-toggle" type="button" aria-label="Toggle website theme">
-          <i class="fas fa-moon" aria-hidden="true"></i>
-        </button>
-        <button class="btn-icon hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Toggle navigation">
-          <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
-      </div>
+    </nav>
+    <div class="header-actions">
+      <button class="kbd-btn" type="button" data-open-palette aria-label="Search the site and run commands">
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span class="kbd-btn__text">Search</span><kbd class="kbd-btn__kbd" data-mod-key>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <span class="theme-icon theme-icon--moon"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span>
+        <span class="theme-icon theme-icon--sun"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></span>
+      </button>
     </div>
-  </header>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+</header>
+<main id="main">
 
-  <main id="main" class="container">
-    <!-- Hero / About -->
-    <section class="hero" aria-labelledby="intro">
-      <h1 id="intro">Hi, I’m <span class="accent">Jaison Felix Menezes</span></h1>
-      <div class="role" aria-live="polite"><span id="typed-role">Software Engineer</span></div>
-      <p class="lead">
-        I build reliable backend systems, distributed data pipelines, and pragmatic ML features. I’ve shipped at <strong>Amazon</strong>,
-        ICICI Lombard, CloudFront, and CSULB. Currently completing my <strong>MS in Information Systems</strong> at CSULB (May 2026).
-        Open to <strong>Software Engineer</strong> roles in backend/distributed systems and data/ML platforms.
-      </p>
-      <div class="cta">
-        <a class="btn" href="https://drive.google.com/file/d/1Lj2lTACEAzf9JFxILOdwZSH5fxbsQFff/view?usp=sharing" target="_blank" rel="noopener">Download Résumé <i class="fas fa-file-download" aria-hidden="true"></i></a>
-        <a class="btn secondary" href="mailto:jaisonfelix.menezes01@student.csulb.edu">Email Me <i class="fas fa-paper-plane" aria-hidden="true"></i></a>
-        <a class="btn secondary" href="https://github.com/JAIS0N" target="_blank" rel="noopener" aria-label="GitHub">GitHub <i class="fab fa-github" aria-hidden="true"></i></a>
-        <a class="btn secondary" href="https://www.linkedin.com/in/jaisonmenezes/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn <i class="fab fa-linkedin" aria-hidden="true"></i></a>
-      </div>
-    </section>
+<section class="hero wrap" id="top" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <p class="hero__name">Jaison Felix Menezes</p>
+    <h1 id="hero-title" class="hero__headline">I build AI systems that catch their own failures, and the platforms underneath them.</h1>
+    <p class="hero__intro">I'm a part-time AI researcher at Cal State Long Beach, studying how agents in a multi-agent LLM system can learn from each other's tool failures instead of repeating them. Before that I built agentic observability tools at Ancestry, governed LLM analytics at Amazon, and insurance data and ML platforms at ICICI Lombard.</p>
+    <div class="hero__actions">
+      <a href="https://drive.google.com/file/d/1Lj2lTACEAzf9JFxILOdwZSH5fxbsQFff/view?usp=sharing" class="btn btn--primary" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg><span>Résumé</span></a>
+      <button class="btn" type="button" data-copy-email><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg><span>menezesjaison@gmail.com</span></button>
+    </div>
+    <ul class="hero__links" aria-label="Profiles">
+      <li><a href="https://github.com/JAIS0N" class="text-link" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg><span>GitHub</span></a></li>
+      <li><a href="https://www.linkedin.com/in/jaisonmenezes" class="text-link" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="3" /><path d="M7.5 10.5V17" /><circle cx="7.5" cy="7.4" r="0.6" fill="currentColor" /><path d="M11.5 17v-6.5" /><path d="M11.5 13.6c0-1.8 1.2-3.1 2.8-3.1S17 11.7 17 13.6V17" /></svg><span>LinkedIn</span></a></li>
+      <li><a href="https://leetcode.com/u/menezesjaison/" class="text-link" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" /></svg><span>LeetCode</span></a></li>
+    </ul>
+    <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to full-time roles in AI/ML engineering, platform and backend</p>
+  </div>
 
-    <!-- Experience -->
-   <section id="experience" aria-labelledby="exp-title">
-  <h2 class="section__title" id="exp-title">Experience</h2>
-  <div class="grid grid--2">
-    <!-- Ancestry -->
-    <article class="card">
-      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/de/b/b2/Ancestry.com_logo.svg" alt="Ancestry logo" class="logo-theme-aware" style="height: 28px" />
-      <h3>Software Engineer, Co-op · Ancestry · Lehi, UT</h3>
-      <p class="meta">Feb 2026 – Present · Python · OpenTelemetry · MCP · LangGraph · LangFuse · LiteLLM · Claude API · FastAPI · AWS</p>
-      <ul class="list">
-        <li>Built an automated observability auditing tool using <strong>GitHub MCP</strong> and LLM-based analysis to detect missing internal tracing headers across <strong>100+ repositories</strong>, reducing compliance review time by <strong>60%</strong>.</li>
-        <li>Developing <strong>LangGraph-based AI agents</strong> with <strong>LangFuse</strong> tracing, evaluation, and <strong>LiteLLM</strong> multi-provider routing to improve reliability, fallback handling, and cost visibility in production LLM workflows.</li>
-        <li>Accelerated real-time genomic prediction workloads by optimizing a <strong>CNN inference pipeline</strong> with <strong>TorchScript</strong> and exporting models to <strong>ONNX</strong> for high-performance serving.</li>
-        <li>Designed asynchronous <strong>FastAPI</strong> inference endpoints in Python to handle burst traffic with non-blocking I/O and lower end-to-end latency for online prediction services.</li>
-        <li>Implemented real-time <strong>PII detection and redaction pipelines</strong> using AWS services to sanitize multi-source logs before downstream observability and compliance workflows.</li>
-      </ul>
-    </article>
+  <figure class="trace" id="trace" aria-labelledby="trace-title" data-state="idle">
+    <div class="trace__head">
+      <p class="trace__title" id="trace-title">PFTI, replayed</p>
+      <button class="trace__replay" type="button" id="trace-replay" aria-label="Replay the trace"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg><span>Replay</span></button>
+    </div>
+    <div class="trace__axis" aria-hidden="true"><span>0 ms</span><span>tool calls over time</span></div>
+    <ol class="trace__spans">
+      <li class="span span--fail" style="--start:0;--dur:22;--i:0">
+        <span class="span__agent">agent-a</span>
+        <span class="span__track">
+          <span class="span__bar"></span>
+        </span>
+        <span class="span__call">write_file(&quot;/data/out/report.csv&quot;)</span>
+        <span class="span__note">PermissionError: read-only directory</span>
+      </li>
+      <li class="span span--info" style="--start:24;--dur:8;--i:1">
+        <span class="span__agent">pfti</span>
+        <span class="span__track">
+          <span class="span__bar"></span>
+        </span>
+        <span class="span__call">signature: write_file(dir=/data/out, cause=read_only)</span>
+        <span class="span__note">stored in shared failure memory</span>
+      </li>
+      <li class="span span--hold" style="--start:36;--dur:10;--i:2">
+        <span class="span__agent">agent-b</span>
+        <span class="span__track">
+          <span class="span__bar"></span>
+        </span>
+        <span class="span__call">write_file(&quot;/data/out/summary.csv&quot;)</span>
+        <span class="span__note">held once: a peer hit read_only on /data/out</span>
+      </li>
+      <li class="span span--ok" style="--start:50;--dur:18;--i:3">
+        <span class="span__agent">agent-b</span>
+        <span class="span__track">
+          <span class="span__bar"></span>
+        </span>
+        <span class="span__call">write_file(&quot;/tmp/out/summary.csv&quot;)</span>
+        <span class="span__note">200 ok, no repeated failure</span>
+      </li>
+    </ol>
+    <figcaption class="trace__caption">
+      <p>My current research in one trace: a failure becomes a signature, and the next agent gets warned before it makes the same call.</p>
+      <p class="trace__result"><strong>In one comparison, repeated peer failures fell from 56 to 3.</strong> <a href="#work/pfti" class="text-link">Read the case study</a></p>
+    </figcaption>
+  </figure>
 
-    <!-- Amazon -->
-    <article class="card">
-      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon logo" class="logo-theme-aware" style="height: 22px" />
-      <h3>Business Intelligence Engineer · Amazon · Bellevue, WA</h3>
-      <p class="meta">May 2025 – Aug 2025 · SQL · Spark · Redshift · S3 · Lambda · Airflow · Bedrock · QuickSight</p>
-      <ul class="list">
-        <li>Engineered a labor-optimization pipeline using <strong>Spark</strong> and <strong>Redshift SQL</strong> to disaggregate shift schedules into hourly load forecasts, improving planning precision and reducing overstaffing by <strong>14%</strong> at a pilot site.</li>
-        <li>Led the analytics lifecycle for a <strong>First-Mile pre-bagging pilot</strong>, designing A/B measurement frameworks and productionizing ELT workflows to compare operational baselines across touch count, mis-sorts, and truck fill rate.</li>
-        <li>Built real-time event-processing workflows from <strong>Kinesis/S3/Lambda/Airflow</strong> into warehouse analytics, reducing dashboard and KPI refresh latency from hours to minutes.</li>
-        <li>Prototyped an <strong>AI operations assistant</strong> using <strong>Amazon Bedrock</strong> and <strong>QuickSight Q</strong> with dynamic chart generation, reducing time-to-insight by <strong>65%</strong> for area managers.</li>
-        <li>Translated ambiguous operations questions into production-grade data products and metrics used for labor planning, flow analysis, and pilot decision-making.</li>
-      </ul>
-    </article>
-
-    <!-- CSULB -->
-    <article class="card">
-      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/f/f5/CSU-Longbeach_seal.svg" alt="CSULB seal" class="logo-theme-aware" style="height: 48px" />
-      <h3>Research Assistant · CSULB Research · Long Beach, CA</h3>
-      <p class="meta">Jan 2025 – Feb 2026 · Python · Flask · React · Node.js · Spark · Scala · LightGBM · PyTorch · Iceberg · Delta Lake</p>
-      <ul class="list">
-        <li>Built a <strong>WCAG 2.2-compliant</strong> analytics platform with a modular web architecture and an <strong>LLM-powered natural language query interface</strong> over structured student data.</li>
-        <li>Designed scalable <strong>Spark/Scala ingestion pipelines</strong> to process <strong>20+ GB/day</strong> of Census, IRS, and USPS data into <strong>ACID lakehouse tables</strong> with schema evolution and downstream model readiness.</li>
-        <li>Fine-tuned a <strong>LightGBM</strong> admissions model with feature pipelines and hyperparameter optimization, reducing bias by <strong>14%</strong> without degrading AUC-ROC.</li>
-        <li>Built a <strong>PyTorch</strong> student dropout-risk classifier with class-imbalance handling and threshold calibration, improving <strong>F1 by 20%</strong> and raising predictive performance for intervention use cases.</li>
-        <li>Delivered production-minded software and ML components spanning accessible frontend experiences, backend APIs, data pipelines, and model evaluation workflows.</li>
-      </ul>
-    </article>
-
-    <!-- ICICI -->
-    <article class="card">
-      <img loading="lazy" src="https://cloud9infosystems.com/wp-content/uploads/2024/05/ICICI-Lombard-Logo.png" alt="ICICI Lombard logo" class="logo-theme-aware" style="height: 44px" />
-      <h3>Software Engineer — Data & ML · ICICI · Mumbai, IN</h3>
-      <p class="meta">Jan 2023 – Aug 2024 · PySpark · Databricks · Azure ML · Azure Functions · Cosmos DB · Redis · APIM · TypeScript</p>
-      <ul class="list">
-        <li>Engineered <strong>batch and streaming data services</strong> with <strong>PySpark</strong> and <strong>Databricks</strong> across <strong>5+ sources</strong>, processing roughly <strong>1M+ records/month</strong> for downstream underwriting and claims analytics.</li>
-        <li>Built real-time vehicle telematics ingestion using <strong>Azure Event Hubs</strong> and <strong>Cosmos DB</strong>, with scalable API-backed services supporting high-volume mobile insurance workloads.</li>
-        <li>Shipped <strong>fraud-scoring APIs</strong> using <strong>Random Forest</strong>, <strong>XGBoost</strong>, and <strong>Logistic Regression</strong> behind <strong>Azure API Management</strong>, reducing manual claim review time by <strong>50%</strong>.</li>
-        <li>Productionized an ML-assisted claims pipeline combining <strong>computer vision</strong> and structured vehicle data to estimate damage severity and claim amounts, cutting triage time by <strong>32%</strong>.</li>
-        <li>Built a low-latency <strong>RAG assistant</strong> using <strong>Azure OpenAI</strong>, <strong>Redis</strong>, and hybrid retrieval to answer policy questions, lowering resolution time by <strong>80%</strong> and reducing support load.</li>
-        <li>Orchestrated <strong>train → evaluate → register → deploy</strong> ML workflows in <strong>Azure ML</strong> with <strong>MLflow</strong>, CI/CD gates, shadow releases, rollback checks, fairness validation, and deployment governance.</li>
-        <li>Developed a <strong>TypeScript conversational agent</strong> for Microsoft Teams integrated with SAP SuccessFactors, automating HR workflows for <strong>5,000+ monthly users</strong>.</li>
-      </ul>
-    </article>
-
-    <!-- CloudFront -->
-    <article class="card">
-      <img loading="lazy" src="https://www.cloudfronts.com/wp-content/uploads/2020/07/Webp.net-resizeimage.png" alt="CloudFront Technologies logo" class="logo-theme-aware" style="height: 60px" />
-      <h3>Software Engineer · CloudFronts (DataFronts) · Jersey City, NJ (Remote)</h3>
-      <p class="meta">Aug 2020 – Jan 2023 · Java · Spring Boot · C# · RabbitMQ · Azure · Redis · Neo4j · Kubernetes</p>
-      <ul class="list">
-        <li>Built <strong>event-driven microservices</strong> in <strong>Java Spring Boot</strong> to integrate CRM and ERP platforms including Salesforce, Dynamics 365, SAP, and NAV, with staged releases for zero-downtime deployments.</li>
-        <li>Designed personalization services using <strong>Neo4j</strong> and <strong>Redis</strong>, delivering <strong>sub-100 ms</strong> recommendation APIs for enterprise clients.</li>
-        <li>Automated nightly large-scale data synchronization pipelines on <strong>AKS</strong> with Docker, Kubernetes, and Helm, processing <strong>2M+ records/run</strong> and reducing runtime by <strong>40%</strong>.</li>
-        <li>Implemented asynchronous patterns in backend services to improve throughput by <strong>25%</strong> under peak load and reduce thread blocking in production systems.</li>
-        <li>Built predictive analytics and recommendation systems that improved customer targeting, personalization, and revenue outcomes across client deployments.</li>
-        <li>Served as <strong>DRI</strong> for production data services, leading incident response, on-call rotations, and SLA restoration across a team of <strong>10 engineers</strong>.</li>
-      </ul>
-    </article>
+  <div class="orgs">
+    <p class="orgs__label">Where I've worked</p>
+    <ul class="orgs__list">
+      <li><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/csulb.png" alt="" loading="lazy" decoding="async"></span><span>CSULB</span></li><li><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span>Ancestry</span></li><li><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/amazon.svg" alt="" loading="lazy" decoding="async"></span><span>Amazon</span></li><li><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/icici-lombard.svg" alt="" loading="lazy" decoding="async"></span><span>ICICI Lombard</span></li><li><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/cloudfronts.svg" alt="" loading="lazy" decoding="async"></span><span>CloudFronts</span></li>
+    </ul>
   </div>
 </section>
 
-    <!-- Projects -->
-  <section id="projects" aria-labelledby="proj-title">
-  <h2 class="section__title" id="proj-title">Selected Projects</h2>
-  <div class="grid grid--2">
+<section class="section wrap" id="work" aria-labelledby="work-title">
+  <div class="section__head">
+    <h2 id="work-title">Selected work</h2>
+    <p class="section__lede">The problems behind the bullet points. Open any one for the design, the trade-offs and the results.</p>
+  </div>
+  
+  <div class="filters" role="group" aria-label="Filter selected work" data-filter-for="case-list">
+    <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter" data-filter="agents" aria-pressed="false">Agents &amp; LLMs</button><button type="button" class="filter" data-filter="reliability" aria-pressed="false">Reliability &amp; observability</button><button type="button" class="filter" data-filter="data" aria-pressed="false">Data platforms</button><button type="button" class="filter" data-filter="ml" aria-pressed="false">ML systems</button>
+  </div>
+  <ol class="cases" id="case-list" data-collapsed="true">
+    
+  <li class="case case--featured" id="work-pfti" data-tags="agents">
+    <details class="case__details">
+      <summary class="case__summary" data-case="pfti">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/csulb.png" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">CSULB research</span><span class="case__when">2026</span></span></span>
+        <span class="case__body">
+          <span class="case__title">PFTI: agents that warn each other about failures</span>
+          <span class="case__text">A runtime layer that turns one agent's tool failure into a warning for the next agent about to make the same mistake.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">56 → 3</span><span class="case__label">repeated peer failures in one comparison</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/csulb.png" alt="" loading="lazy" decoding="async"></span><span>CSULB research, 2026</span></p>
+    <h3 class="case-detail__title">PFTI: agents that warn each other about failures</h3>
+    <p class="case-detail__metric"><strong>56 → 3</strong> <span>repeated peer failures in one comparison</span></p>
+    <h4>The problem</h4>
+    <p>Agents in a multi-agent LLM system keep separate conversation histories, so when one agent tries to write to a read-only directory, its teammates go on to try the same thing. Each repeat wastes tokens, time and task success.</p>
+    <h4>What I built</h4>
+    <ul><li>Python middleware that sits between agents and their tools and intercepts every call.</li><li>On failure, it extracts a resource-normalized, cause-aware predicate signature and keeps it in a shared failure memory. Input-specific errors stay private to the agent that hit them.</li><li>Before a teammate's call, symbolic matching checks for a known failure. A match holds the call once and returns a warning through the normal tool-result channel, so the agent can still decide to go ahead.</li><li>Warnings expire adaptively (16 steps, doubling up to 128) and are invalidated when the obstacle is resolved.</li><li>A custom harness with six simulated tools and a hidden-world oracle, run locally on Ollama with Qwen 2.5 (3B, 7B, 14B) and Llama 3.1 8B over OpenAI-compatible function calling.</li></ul>
+    <h4>Results</h4>
+    <ul><li>2,016 experimental runs; repeated failures fell from 56 to 3 in one comparison.</li><li>Strict-task completions rose from 28 to 54 of 96.</li><li>On real Who&amp;When multi-agent logs, same-error recurrence dropped from 57% to 44%.</li><li>About 7% token overhead. Analyzed with task-level bootstrap, randomization tests and a mixed-effects model.</li></ul>
+    <p class="case-detail__note">Research with Prof. Hailu, prepared for the NeurIPS 2026 BiAlign Workshop (Dynamic Alignment in Human-AI Coupled Systems).</p>
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/ollama.svg" alt="" loading="lazy" decoding="async"></span>Ollama</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/qwen.svg" alt="" loading="lazy" decoding="async"></span>Qwen 2.5</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/meta.svg" alt="" loading="lazy" decoding="async"></span>Llama 3.1</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytest.svg" alt="" loading="lazy" decoding="async"></span>PyTest</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pandas.svg" alt="" loading="lazy" decoding="async"></span>pandas</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/scipy.svg" alt="" loading="lazy" decoding="async"></span>SciPy</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case case--featured" id="work-rci" data-tags="agents reliability">
+    <details class="case__details">
+      <summary class="case__summary" data-case="rci">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">Ancestry</span><span class="case__when">2026</span></span></span>
+        <span class="case__body">
+          <span class="case__title">An AI first responder for production incidents</span>
+          <span class="case__text">A planner agent and about 40 specialist analyzers investigate an alert in parallel and return an evidence-backed probable root cause.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">~40</span><span class="case__label">analyzer configs, run in parallel stages</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span>Ancestry, 2026</span></p>
+    <h3 class="case-detail__title">An AI first responder for production incidents</h3>
+    <p class="case-detail__metric"><strong>~40</strong> <span>analyzer configs, run in parallel stages</span></p>
+    <h4>The problem</h4>
+    <p>New Relic tells you something is wrong. Finding out why means an engineer clicking through services, databases, deploys and logs while an incident is open.</p>
+    <h4>What I built</h4>
+    <ul><li>A multi-agent investigation framework on Claude and the Strands Agents SDK. A planner picks from about 40 analyzer configurations (service latency, database spans, EKS, Lambda, deploy events and more) that query New Relic through MCP.</li><li>A plan, execute, observe, re-plan loop with a cap on stages to bound latency, tokens and cost. Running analyzers in parallel keeps wall time close to the slowest one.</li><li>A Python orchestrator that validates every plan (analyzer exists, target authorized, parameters present, budgets) before anything runs.</li><li>SQS-fed FastAPI workers on EKS with stage checkpoints in S3 and state in MySQL. A Kubernetes PreStop hook requeues work, so a terminated pod resumes from its last completed stage.</li><li>Slack and Next.js front ends with live progress over WebSockets.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Investigations come back as evidence plus a probable cause for an engineer to validate. Nothing is changed in production automatically.</li><li>Recoverable execution means a pod restart does not repeat model and telemetry calls.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/claude.svg" alt="" loading="lazy" decoding="async"></span>Claude</li><li>Strands Agents</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mcp.svg" alt="" loading="lazy" decoding="async"></span>MCP</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/newrelic.svg" alt="" loading="lazy" decoding="async"></span>New Relic</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/fastapi.svg" alt="" loading="lazy" decoding="async"></span>FastAPI</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/sqs.svg" alt="" loading="lazy" decoding="async"></span>SQS</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/eks.svg" alt="" loading="lazy" decoding="async"></span>EKS</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mysql.svg" alt="" loading="lazy" decoding="async"></span>MySQL</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/s3.svg" alt="" loading="lazy" decoding="async"></span>S3</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/opentelemetry.svg" alt="" loading="lazy" decoding="async"></span>OpenTelemetry</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case case--featured" id="work-header-compliance" data-tags="agents reliability">
+    <details class="case__details">
+      <summary class="case__summary" data-case="header-compliance">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">Ancestry</span><span class="case__when">2026</span></span></span>
+        <span class="case__body">
+          <span class="case__title">Header-propagation auditing in GitHub CI</span>
+          <span class="case__text">A CI check that proves request and tenant headers actually reach outbound calls, using code graphs first and an LLM only when it's ambiguous.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">60%</span><span class="case__label">less review time across 1,000+ repos</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span>Ancestry, 2026</span></p>
+    <h3 class="case-detail__title">Header-propagation auditing in GitHub CI</h3>
+    <p class="case-detail__metric"><strong>60%</strong> <span>less review time across 1,000+ repos</span></p>
+    <h4>The problem</h4>
+    <p>Grep can't decide compliance. A service may never mention x-request-id because shared middleware propagates it, and finding the string doesn't prove it reaches an outbound request.</p>
+    <h4>What I built</h4>
+    <ul><li>Tree-sitter parsing with language-specific .scm queries to extract functions, imports, calls, HTTP clients, middleware and header operations.</li><li>A SQLite code graph of symbols and call edges, updated incrementally from the git diff, to compute the blast radius of a change.</li><li>Deterministic Python rules for clear cases; an LLM sees only the relevant snippets and graph evidence for indirect propagation through shared middleware.</li><li>Source-linked PR comments and CI checks, with Langfuse for evaluation and regression tracking.</li><li>Reports served by a containerized, read-only Lambda API shipped through Harness, Kaniko, ECR, Serverless Framework and Terraform.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Review time down 60% across 1,000+ customer-facing repositories, on a design built for 10,000+.</li><li>Fast PR checks: only changed symbols are re-analyzed.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li>tree-sitter</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/sqlite.svg" alt="" loading="lazy" decoding="async"></span>SQLite</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/github-actions.svg" alt="" loading="lazy" decoding="async"></span>GitHub Actions</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/langfuse.svg" alt="" loading="lazy" decoding="async"></span>Langfuse</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/lambda.svg" alt="" loading="lazy" decoding="async"></span>AWS Lambda</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/terraform.svg" alt="" loading="lazy" decoding="async"></span>Terraform</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/harness.svg" alt="" loading="lazy" decoding="async"></span>Harness</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case case--featured" id="work-pii" data-tags="agents data">
+    <details class="case__details">
+      <summary class="case__summary" data-case="pii">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">Ancestry</span><span class="case__when">2026</span></span></span>
+        <span class="case__body">
+          <span class="case__title">PII detection in production logs, without the noise</span>
+          <span class="case__text">Redesigned a model-first PII classifier into a hybrid pipeline: dedupe, rules, then models only where judgment is needed.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">95%+</span><span class="case__label">fewer false-positive detections</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span>Ancestry, 2026</span></p>
+    <h3 class="case-detail__title">PII detection in production logs, without the noise</h3>
+    <p class="case-detail__metric"><strong>95%+</strong> <span>fewer false-positive detections</span></p>
+    <h4>The problem</h4>
+    <p>The old classifier flagged GUIDs, trace IDs and hashes as PII. That buried real findings and wasted inference, but values couldn't simply be suppressed by format, because a UUID can be a customer identifier.</p>
+    <h4>What I built</h4>
+    <ul><li>Go ingestion from New Relic, CloudWatch and SQL that canonicalizes and groups about 50M daily log events into about 50K unique records.</li><li>Field-aware deterministic rules ahead of BERT entity detection; Azure OpenAI only for ambiguous semantic cases.</li><li>Ambiguous values are preserved, and a validation API with known sensitive fixtures guards against missed PII.</li><li>Daily runs on EventBridge and AWS Batch, results in MySQL, monitored in CloudWatch and Grafana.</li></ul>
+    <h4>Results</h4>
+    <ul><li>95%+ fewer false-positive records, measured with before and after SQL counts.</li><li>Much less unnecessary model inference.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/go.svg" alt="" loading="lazy" decoding="async"></span>Go</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span>BERT</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/openai.svg" alt="" loading="lazy" decoding="async"></span>Azure OpenAI</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/aws-batch.svg" alt="" loading="lazy" decoding="async"></span>AWS Batch</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/eventbridge.svg" alt="" loading="lazy" decoding="async"></span>EventBridge</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mysql.svg" alt="" loading="lazy" decoding="async"></span>MySQL</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/grafana.svg" alt="" loading="lazy" decoding="async"></span>Grafana</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case case--featured" id="work-knowledgebot" data-tags="agents">
+    <details class="case__details">
+      <summary class="case__summary" data-case="knowledgebot">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/icici-lombard.svg" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">ICICI Lombard</span><span class="case__when">2023–24</span></span></span>
+        <span class="case__body">
+          <span class="case__title">KnowledgeBot: a customer-facing insurance RAG assistant</span>
+          <span class="case__text">Grounded answers about coverage, exclusions and claims, with PII and prompt-injection scanning on the way in and out.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">80%</span><span class="case__label">faster time-to-answer, ~2–3K queries a day</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/icici-lombard.svg" alt="" loading="lazy" decoding="async"></span><span>ICICI Lombard, 2023–24</span></p>
+    <h3 class="case-detail__title">KnowledgeBot: a customer-facing insurance RAG assistant</h3>
+    <p class="case-detail__metric"><strong>80%</strong> <span>faster time-to-answer, ~2–3K queries a day</span></p>
+    <h4>The problem</h4>
+    <p>Care-center calls were dominated by policy questions whose answers were spread across wordings, manuals and FAQs. Customers also paste claim numbers and vehicle registrations into questions that don't need them.</p>
+    <h4>What I built</h4>
+    <ul><li>LangChain retrieval over product-specific FAISS indexes, with parent-child chunks (children find the clause, parents give context) and re-ranking.</li><li>LLM Guard input scanners with custom recognizers for claim numbers, policy IDs and vehicle registrations, plus prompt-injection and secrets checks; an output scanner redacts or blocks sensitive text.</li><li>Document-level access control enforced outside the model, and routing of live claim-status questions to an authenticated handoff.</li><li>RAGAS evaluation on sanitized traces, with real failures promoted into the regression set.</li></ul>
+    <h4>Results</h4>
+    <ul><li>About 80% faster time-to-answer at roughly 2,000 to 3,000 queries a day.</li><li>Around 5% higher engagement and lower care-center call volume.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/langchain.svg" alt="" loading="lazy" decoding="async"></span>LangChain</li><li>FAISS</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/openai.svg" alt="" loading="lazy" decoding="async"></span>Azure OpenAI</li><li>LLM Guard</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/ragas.png" alt="" loading="lazy" decoding="async"></span>RAGAS</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/redis.svg" alt="" loading="lazy" decoding="async"></span>Redis</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mongodb.svg" alt="" loading="lazy" decoding="async"></span>MongoDB Atlas</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case case--featured" id="work-hr-bot" data-tags="agents">
+    <details class="case__details">
+      <summary class="case__summary" data-case="hr-bot">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/icici-lombard.svg" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">ICICI Lombard</span><span class="case__when">2023–24</span></span></span>
+        <span class="case__body">
+          <span class="case__title">From LUIS intents to a governed LLM HR assistant</span>
+          <span class="case__text">A Teams chatbot where the LLM only routes requests; typed schemas, identity and policy decide what actually runs.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">65% → 92%</span><span class="case__label">first-attempt success, 5,000+ monthly users</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/icici-lombard.svg" alt="" loading="lazy" decoding="async"></span><span>ICICI Lombard, 2023–24</span></p>
+    <h3 class="case-detail__title">From LUIS intents to a governed LLM HR assistant</h3>
+    <p class="case-detail__metric"><strong>65% → 92%</strong> <span>first-attempt success, 5,000+ monthly users</span></p>
+    <h4>The problem</h4>
+    <p>The LUIS bot broke on ordinary phrasing, every new flow took weeks, and some state-changing calls could be made with nothing but an employee ID in a GET request.</p>
+    <h4>What I built</h4>
+    <ul><li>A TypeScript orchestrator on the Teams SDK where the LLM maps a message to a canonical action (apply leave, view payslip, raise ticket) as JSON.</li><li>Zod schemas, an action allow-list and business-rule checks validate every action; mutations need user confirmation.</li><li>Identity comes from Entra ID on-behalf-of tokens, never from prompt text. RBAC in the orchestrator and API Management, POST-only mutations with idempotency keys, secrets in Key Vault.</li><li>DeepEval golden sets, contract tests and prompt regression tests as a pull-request gate; shadow mode against LUIS, then a feature-flagged ramp.</li></ul>
+    <h4>Results</h4>
+    <ul><li>First-attempt success from about 65% to 92%; abandonment from about 30% to 11%.</li><li>New flows in 3 to 5 days instead of 3 to 4 weeks, and the impersonation gap closed.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/typescript.svg" alt="" loading="lazy" decoding="async"></span>TypeScript</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/teams.svg" alt="" loading="lazy" decoding="async"></span>Teams SDK</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/openai.svg" alt="" loading="lazy" decoding="async"></span>Azure OpenAI</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/zod.svg" alt="" loading="lazy" decoding="async"></span>Zod</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span>Entra ID</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>API Management</li><li>DeepEval</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/github-actions.svg" alt="" loading="lazy" decoding="async"></span>GitHub Actions</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case" id="work-governance" data-tags="agents reliability">
+    <details class="case__details">
+      <summary class="case__summary" data-case="governance">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">Ancestry</span><span class="case__when">2026</span></span></span>
+        <span class="case__body">
+          <span class="case__title">Observability governance across 5,000+ stacks</span>
+          <span class="case__text">A weekly multi-agent sweep that checks each service is instrumented, reporting, and covering the endpoints its code exposes.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">5,000+</span><span class="case__label">application stacks audited</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span>Ancestry, 2026</span></p>
+    <h3 class="case-detail__title">Observability governance across 5,000+ stacks</h3>
+    <p class="case-detail__metric"><strong>5,000+</strong> <span>application stacks audited</span></p>
+    <h4>The problem</h4>
+    <p>Instrumentation drifts: a dependency gets dropped, an app is renamed, an agent is installed but silent. Manual audits across thousands of repositories don't scale.</p>
+    <h4>What I built</h4>
+    <ul><li>A planner classifies each stack and dispatches specialists (repo scanner, New Relic query, Lambda and browser checkers); a reasoner reconciles the evidence into PASS or WARN with file-level fixes.</li><li>Endpoint extraction that unions CodeGraph static analysis with Claude Sonnet, catching routes either approach misses alone.</li><li>Model tiering (Haiku for simple checks, Sonnet for reasoning, plain code for boolean checks) and prompt caching to cut projected LLM spend.</li><li>Runs on EventBridge, AWS Batch and Fargate with bounded concurrency, per-stack timeouts and failure isolation; reports to S3 and a weekly Slack digest.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Advisory by design: a governance outage can never block a deploy.</li><li>Repo-identity resolution removed a class of false warnings.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/claude.svg" alt="" loading="lazy" decoding="async"></span>Claude Haiku</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/claude.svg" alt="" loading="lazy" decoding="async"></span>Claude Sonnet</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/newrelic.svg" alt="" loading="lazy" decoding="async"></span>New Relic</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/aws-batch.svg" alt="" loading="lazy" decoding="async"></span>AWS Batch</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/fargate.svg" alt="" loading="lazy" decoding="async"></span>Fargate</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/eventbridge.svg" alt="" loading="lazy" decoding="async"></span>EventBridge</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case" id="work-cpu" data-tags="agents reliability">
+    <details class="case__details">
+      <summary class="case__summary" data-case="cpu">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">Ancestry</span><span class="case__when">2026</span></span></span>
+        <span class="case__body">
+          <span class="case__title">A CPU right-sizing agent that checks before it cuts</span>
+          <span class="case__text">A headless Kiro agent that reads telemetry, deploy config and code to say whether wasted CPU is a platform problem, a code problem, or both.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">Hundreds</span><span class="case__label">of repos analyzed per batch run</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span>Ancestry, 2026</span></p>
+    <h3 class="case-detail__title">A CPU right-sizing agent that checks before it cuts</h3>
+    <p class="case-detail__metric"><strong>Hundreds</strong> <span>of repos analyzed per batch run</span></p>
+    <h4>The problem</h4>
+    <p>Low CPU doesn't automatically mean downsize. It can be over-provisioning, single-process Node.js on several vCPUs, I/O-bound waiting, or JVM startup bursts that minute-level sampling misses.</p>
+    <h4>What I built</h4>
+    <ul><li>A Kiro agent with skills, steering and hooks that pulls seven days of New Relic telemetry over MCP and reads each service's Harness deploy config.</li><li>Code scanning for thread and connection pools, blocking calls and runtime settings, with every finding cited to a file and line.</li><li>Checks for ALB idle timeout versus keep-alive settings, graceful shutdown and deregistration delay, which cause HTTP 502s when CPU is cut.</li><li>Python batch tooling for repo resolution, idempotent metric injection and consolidated CSV and HTML reports.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Each service gets a verdict (platform-only, code-only or both) with estimated savings and 502 risks flagged.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/kiro.svg" alt="" loading="lazy" decoding="async"></span>Kiro</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/newrelic.svg" alt="" loading="lazy" decoding="async"></span>New Relic MCP</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/fargate.svg" alt="" loading="lazy" decoding="async"></span>Fargate</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/eks.svg" alt="" loading="lazy" decoding="async"></span>EKS</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/java.svg" alt="" loading="lazy" decoding="async"></span>Java</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/nodejs.svg" alt="" loading="lazy" decoding="async"></span>Node.js</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case" id="work-genomic" data-tags="ml">
+    <details class="case__details">
+      <summary class="case__summary" data-case="genomic">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">Ancestry</span><span class="case__when">2026</span></span></span>
+        <span class="case__body">
+          <span class="case__title">3× faster genomic CNN inference</span>
+          <span class="case__text">Took a genomic classifier from eager PyTorch to TorchScript and ONNX Runtime behind an async, privacy-safe API.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">180 → 60 ms</span><span class="case__label">average inference latency</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span><span>Ancestry, 2026</span></p>
+    <h3 class="case-detail__title">3× faster genomic CNN inference</h3>
+    <p class="case-detail__metric"><strong>180 → 60 ms</strong> <span>average inference latency</span></p>
+    <h4>The problem</h4>
+    <p>A CNN genomic classifier ran in eager mode with Python in the loop for every operation, which capped throughput per worker.</p>
+    <h4>What I built</h4>
+    <ul><li>TorchScript tracing, then ONNX export (opset 17, dynamic batch axis) with one ONNX Runtime session loaded at startup.</li><li>Warmed-up P95 and P99 benchmarks and PyTorch-to-ONNX parity checks before release.</li><li>An async, Dockerized FastAPI endpoint with Pydantic validation that never logs or echoes raw sequences.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Average latency from about 180 ms to 60 ms, roughly 5.5 to 16.6 requests a second per worker.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span>PyTorch</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span>TorchScript</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/onnx.svg" alt="" loading="lazy" decoding="async"></span>ONNX Runtime</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/fastapi.svg" alt="" loading="lazy" decoding="async"></span>FastAPI</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pydantic.svg" alt="" loading="lazy" decoding="async"></span>Pydantic</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/docker.svg" alt="" loading="lazy" decoding="async"></span>Docker</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case" id="work-scia" data-tags="agents data">
+    <details class="case__details">
+      <summary class="case__summary" data-case="scia">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/amazon.svg" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">Amazon</span><span class="case__when">2025</span></span></span>
+        <span class="case__body">
+          <span class="case__title">A supply chain assistant that answers with governed dashboards</span>
+          <span class="case__text">Planners type messy questions; Claude on Bedrock picks the right approved QuickSight visual and filters, checked before anything renders.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">65%</span><span class="case__label">faster time-to-insight</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/amazon.svg" alt="" loading="lazy" decoding="async"></span><span>Amazon, 2025</span></p>
+    <h3 class="case-detail__title">A supply chain assistant that answers with governed dashboards</h3>
+    <p class="case-detail__metric"><strong>65%</strong> <span>faster time-to-insight</span></p>
+    <h4>The problem</h4>
+    <p>Planners had dozens of dashboards and had to know exactly which sheet, visual and filters to use, while writing things like &quot;vvc trnd west cost nxt 6 mnths&quot;.</p>
+    <h4>What I built</h4>
+    <ul><li>Two Bedrock (Claude Sonnet) calls: one normalizes the question and extracts intent, one chooses from retrieved, approved catalog entries and emits a strict JSON plan.</li><li>Metadata-driven RAG over a catalog of dashboards, visuals, metrics, synonyms and filters.</li><li>Ten deterministic checks on lineage, filters and user permissions before a visual is embedded under row-level security; anything unclear becomes a clarifying question.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Time-to-insight down 65%, with QuickSight kept as the source of truth.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/bedrock.svg" alt="" loading="lazy" decoding="async"></span>Amazon Bedrock</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/claude.svg" alt="" loading="lazy" decoding="async"></span>Claude Sonnet</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/quicksight.svg" alt="" loading="lazy" decoding="async"></span>QuickSight</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/athena.svg" alt="" loading="lazy" decoding="async"></span>Athena</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/glue.svg" alt="" loading="lazy" decoding="async"></span>Glue</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/s3.svg" alt="" loading="lazy" decoding="async"></span>S3</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case" id="work-trino" data-tags="data reliability">
+    <details class="case__details">
+      <summary class="case__summary" data-case="trino">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/amazon.svg" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">Amazon</span><span class="case__when">2025</span></span></span>
+        <span class="case__body">
+          <span class="case__title">Ad-hoc SQL in minutes with Trino on EKS</span>
+          <span class="case__text">Federated SQL over S3 and PostgreSQL for First-Mile analysts, tuned and hardened after a worker out-of-memory incident.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">&lt; 2 min</span><span class="case__label">analyst query turnaround, down from hours</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/amazon.svg" alt="" loading="lazy" decoding="async"></span><span>Amazon, 2025</span></p>
+    <h3 class="case-detail__title">Ad-hoc SQL in minutes with Trino on EKS</h3>
+    <p class="case-detail__metric"><strong>&lt; 2 min</strong> <span>analyst query turnaround, down from hours</span></p>
+    <h4>The problem</h4>
+    <p>Analysts waited on scheduled ETL to answer questions about shipments, facilities and lanes.</p>
+    <h4>What I built</h4>
+    <ul><li>Trino deployed on Amazon EKS with Helm over Glue-cataloged S3 and federated PostgreSQL, using IAM roles for service accounts instead of static keys.</li><li>Partitioning, Parquet compaction, predicate pushdown and join tuning guided by EXPLAIN ANALYZE.</li><li>Traced a worker OOM to a redistributed large join, fixed it with a broadcast join and resource groups, and published join guidelines.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Common analyst queries went from hours of waiting to under two minutes.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/trino.svg" alt="" loading="lazy" decoding="async"></span>Trino</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/eks.svg" alt="" loading="lazy" decoding="async"></span>Amazon EKS</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/helm.svg" alt="" loading="lazy" decoding="async"></span>Helm</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/s3.svg" alt="" loading="lazy" decoding="async"></span>S3</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/glue.svg" alt="" loading="lazy" decoding="async"></span>Glue</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/postgresql.svg" alt="" loading="lazy" decoding="async"></span>PostgreSQL</li><li>Parquet</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case" id="work-fraud" data-tags="ml reliability">
+    <details class="case__details">
+      <summary class="case__summary" data-case="fraud">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/icici-lombard.svg" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">ICICI Lombard</span><span class="case__when">2023–24</span></span></span>
+        <span class="case__body">
+          <span class="case__title">MLOps for motor fraud models</span>
+          <span class="case__text">The train, gate, shadow, promote and roll back lifecycle for XGBoost fraud and theft models, with SHAP reason codes for investigators.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">50%</span><span class="case__label">less manual claim review</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/icici-lombard.svg" alt="" loading="lazy" decoding="async"></span><span>ICICI Lombard, 2023–24</span></p>
+    <h3 class="case-detail__title">MLOps for motor fraud models</h3>
+    <p class="case-detail__metric"><strong>50%</strong> <span>less manual claim review</span></p>
+    <h4>The problem</h4>
+    <p>Fraud models scored claims for investigators, but releases were manual and degradation was found late. At around 2% fraud prevalence, accuracy is a misleading metric.</p>
+    <h4>What I built</h4>
+    <ul><li>Azure ML pipelines with MLflow lineage and a model registry; PyTest gates in GitHub Actions compare candidates against thresholds and the production model.</li><li>Shadow releases on live claims and drift monitoring (PSI, KS, Jensen-Shannon) with rollback to the last stable version.</li><li>SHAP reason codes and Low, Medium and High risk bands for human review, never automatic denial.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Manual claim review down 50% and model degradation incidents down 40%.</li></ul>
+    <p class="case-detail__note">I built the lifecycle pipeline; data scientists owned feature experimentation.</p>
+    <ul class="stack" aria-label="Stack"><li>XGBoost</li><li>SHAP</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Azure ML</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mlflow.svg" alt="" loading="lazy" decoding="async"></span>MLflow</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytest.svg" alt="" loading="lazy" decoding="async"></span>PyTest</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/github-actions.svg" alt="" loading="lazy" decoding="async"></span>GitHub Actions</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Azure Functions</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case" id="work-akamai" data-tags="reliability">
+    <details class="case__details">
+      <summary class="case__summary" data-case="akamai">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/cloudfronts.svg" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">CloudFronts</span><span class="case__when">2020–23</span></span></span>
+        <span class="case__body">
+          <span class="case__title">Moving a multi-domain web estate to Akamai</span>
+          <span class="case__text">Migrated a U.S. smart-electronics client from Azure Front Door to Akamai with staged validation and four levels of rollback.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">4</span><span class="case__label">rollback levels, from one rule to DNS</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/cloudfronts.svg" alt="" loading="lazy" decoding="async"></span><span>CloudFronts, 2020–23</span></p>
+    <h3 class="case-detail__title">Moving a multi-domain web estate to Akamai</h3>
+    <p class="case-detail__metric"><strong>4</strong> <span>rollback levels, from one rule to DNS</span></p>
+    <h4>The problem</h4>
+    <p>Dozens of country, product and campaign domains depended on redirects, rewrites, caching and WAF rules that all had to keep working through a CDN switch.</p>
+    <h4>What I built</h4>
+    <ul><li>Rebuilt redirects and rewrites as Edge Redirector and Forward Rewrite Cloudlets, collapsing multi-hop chains into single 301s.</li><li>Cache classes for static, short-lived and personalized content with tuned cache keys and TTLs.</li><li>WAF rules validated in staging, with false positives fixed by narrowly scoped exceptions rather than disabling rules. A regression matrix caught a regex that would have hijacked support pages.</li><li>DNS cutover with lowered TTLs, synthetic journeys and rollback by Cloudlet, property version, security policy or DNS.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Finer redirect and cache control, centralized security policy, and a launch with a tested way back at every layer.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/akamai.svg" alt="" loading="lazy" decoding="async"></span>Akamai</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Azure Front Door</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/akamai.svg" alt="" loading="lazy" decoding="async"></span>Cloudlets</li><li>WAF</li><li>DNS</li></ul>
+  </div>
+    </details>
+  </li>
+  <li class="case" id="work-integration" data-tags="data">
+    <details class="case__details">
+      <summary class="case__summary" data-case="integration">
+        <span class="case__org"><span class="logo logo--md" aria-hidden="true"><img src="assets/logos/cloudfronts.svg" alt="" loading="lazy" decoding="async"></span><span class="case__orgtext"><span class="case__orgname">CloudFronts</span><span class="case__when">2020–23</span></span></span>
+        <span class="case__body">
+          <span class="case__title">Event-driven CRM and ERP integration</span>
+          <span class="case__text">Connected Salesforce and Dynamics 365 to SAP, Business Central and NAV, from lead to invoice, with messaging that survives outages.</span>
+        </span>
+        <span class="case__metric"><span class="case__value">40%</span><span class="case__label">lower integration costs</span></span>
+      </summary>
+      
+  <div class="case-detail">
+    <p class="case-detail__meta"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/cloudfronts.svg" alt="" loading="lazy" decoding="async"></span><span>CloudFronts, 2020–23</span></p>
+    <h3 class="case-detail__title">Event-driven CRM and ERP integration</h3>
+    <p class="case-detail__metric"><strong>40%</strong> <span>lower integration costs</span></p>
+    <h4>The problem</h4>
+    <p>Leads, quotes, orders, invoices, projects and time entries had to flow between CRM and ERP systems that went down, sent duplicates and disagreed on formats.</p>
+    <h4>What I built</h4>
+    <ul><li>Java Spring Boot services and C# Azure Functions over Service Bus and RabbitMQ, behind API Management.</li><li>Idempotent consumers, dead-letter queues, retries with exponential backoff and correlation IDs that trace one transaction across systems.</li><li>Staged CI/CD for zero-downtime releases and Power BI dashboards for integration failures and data freshness.</li></ul>
+    <h4>Results</h4>
+    <ul><li>Costs down 40%; an ERP outage leaves orders queued for retry instead of lost.</li></ul>
+    
+    <ul class="stack" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/java.svg" alt="" loading="lazy" decoding="async"></span>Java</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/spring.svg" alt="" loading="lazy" decoding="async"></span>Spring Boot</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/csharp.svg" alt="" loading="lazy" decoding="async"></span>C#</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Azure Functions</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Service Bus</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/rabbitmq.svg" alt="" loading="lazy" decoding="async"></span>RabbitMQ</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>API Management</li></ul>
+  </div>
+    </details>
+  </li>
+  </ol>
+  <p class="empty" id="case-empty" hidden>Nothing in this category yet. Choose All to see every project.</p>
+  <button type="button" class="btn btn--quiet more-btn" id="case-more" aria-controls="case-list" aria-expanded="false">
+    Show 8 more
+  </button>
+  <p class="sr-only" aria-live="polite" id="case-count"></p>
+</section>
 
-    <!-- FinReport AI -->
-    <article class="card">
-      <img src="https://cdn.simpleicons.org/tradingview/2962FF"
-           alt="Finance analytics logo"
-           style="height:38px; margin-bottom:.6rem;">
-      <h3>FinReport AI</h3>
-      <p class="meta">Python · Flask · RAG · Hugging Face · PostgreSQL · Docker</p>
-      <ul class="list">
-        <li>Built an AI-powered financial research platform that analyzes <strong>SEC filings, earnings narratives, and market signals</strong> using retrieval-augmented generation.</li>
-        <li>Integrated <strong>Hugging Face transformer models</strong> for document understanding, summarization, and question answering over long-form financial text.</li>
-        <li>Designed a modular <strong>Flask API</strong> with dynamic model routing, prompt configuration, and structured response handling for extensible experimentation.</li>
-        <li>Containerized the application with <strong>Docker</strong> and backed it with <strong>PostgreSQL</strong> to support scalable ingestion, persistence, and reproducible local deployment.</li>
+<section class="section wrap" id="experience" aria-labelledby="exp-title">
+  <div class="section__head">
+    <h2 id="exp-title">Experience</h2>
+    <p class="section__lede">Six years across research, big tech, insurance and consulting.</p>
+  </div>
+  <ol class="timeline">
+    
+    <li class="role">
+      <p class="role__when"><time>Sep 2026</time> – <time>Present</time></p>
+      <div class="role__body">
+        <div class="role__head">
+          <span class="logo logo--lg" aria-hidden="true"><img src="assets/logos/csulb.png" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="role__title">AI Researcher (part-time)</h3>
+            <p class="role__org">California State University, Long Beach, Long Beach, CA</p>
+          </div>
+        </div>
+        <p class="role__summary">Multi-agent LLM reliability: symbolic runtime safeguards that share failure evidence between agents.</p>
+        <ul class="role__list"><li>Developing PFTI, a tool-call middleware that turns failures into auditable predicate signatures and warns peer agents before risky actions; repeated failures fell from 56 to 3 in one comparison.</li></ul>
+        <p class="role__cases"><span>Case studies:</span> <a href="#work/pfti" class="chip-link">PFTI</a></p>
+      </div>
+    </li>
+    <li class="role">
+      <p class="role__when"><time>Feb 2026</time> – <time>Sep 2026</time></p>
+      <div class="role__body">
+        <div class="role__head">
+          <span class="logo logo--lg" aria-hidden="true"><img src="assets/logos/ancestry.png" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="role__title">Software Engineer Intern, Observability</h3>
+            <p class="role__org">Ancestry, Lehi, UT</p>
+          </div>
+        </div>
+        <p class="role__summary">Agentic tooling for observability, compliance and cost on a multi-cluster EKS platform, plus a seat in the production on-call rotation.</p>
+        <ul class="role__list"><li>Implemented a multi-agent root-cause investigation platform with Claude, Strands Agents and New Relic MCP, run by SQS-fed workers on EKS that resume from checkpoints.</li><li>Built a GitHub CI auditor for request and tenant header propagation using tree-sitter and a SQLite code graph, cutting review time 60% across 1,000+ repos.</li><li>Redesigned production PII log detection into a Go, rules, BERT and LLM hybrid, cutting false-positive detections 95%+.</li><li>Cut genomic CNN inference latency 3× with TorchScript and ONNX Runtime.</li><li>Served on call for the web delivery path: Cloudflare, F5 BIG-IP, Adobe Experience Manager and Akamai.</li></ul>
+        <p class="role__cases"><span>Case studies:</span> <a href="#work/rci" class="chip-link">Root-cause agent</a> <a href="#work/header-compliance" class="chip-link">Header auditing</a> <a href="#work/pii" class="chip-link">PII detection</a> <a href="#work/governance" class="chip-link">Governance sweep</a> <a href="#work/cpu" class="chip-link">CPU right-sizing</a> <a href="#work/genomic" class="chip-link">Genomic inference</a></p>
+      </div>
+    </li>
+    <li class="role">
+      <p class="role__when"><time>May 2025</time> – <time>Aug 2025</time></p>
+      <div class="role__body">
+        <div class="role__head">
+          <span class="logo logo--lg" aria-hidden="true"><img src="assets/logos/amazon.svg" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="role__title">Business Intelligence Engineering Intern</h3>
+            <p class="role__org">Amazon, Bellevue, WA</p>
+          </div>
+        </div>
+        <p class="role__summary">Data pipelines, experimentation and an LLM assistant for First-Mile operations.</p>
+        <ul class="role__list"><li>Built a labor-optimization ETL on Spark and Redshift that turns shift schedules into hourly forecasts, reducing staffing variance 18% at the pilot site.</li><li>Led the First-Mile pre-bagging pilot's A/B tests and ELT: 25% fewer mis-sorts and 9% better truck fill.</li><li>Built a supply chain assistant on Bedrock and QuickSight that cut time-to-insight 65%.</li><li>Deployed Trino on EKS and cut analyst query turnaround from hours to under two minutes.</li></ul>
+        <p class="role__cases"><span>Case studies:</span> <a href="#work/scia" class="chip-link">Supply chain assistant</a> <a href="#work/trino" class="chip-link">Trino on EKS</a></p>
+      </div>
+    </li>
+    <li class="role">
+      <p class="role__when"><time>Dec 2024</time> – <time>Feb 2026</time></p>
+      <div class="role__body">
+        <div class="role__head">
+          <span class="logo logo--lg" aria-hidden="true"><img src="assets/logos/csulb.png" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="role__title">Software Developer, Research Assistant</h3>
+            <p class="role__org">Institutional Research &amp; Analytics, CSULB, Long Beach, CA</p>
+          </div>
+        </div>
+        <p class="role__summary">Student-success analytics, lakehouse pipelines and models for the university.</p>
+        <ul class="role__list"><li>Built a WCAG 2.2-aligned analytics platform where Pydantic AI and Azure OpenAI produce validated query plans compiled to parameterized Databricks SQL, cutting analyst turnaround from 30 minutes to 20 seconds.</li><li>Built Scala Spark pipelines ingesting 20+ GB a day of Census, IRS and USPS data into Delta Lake, cutting ingestion time 60%.</li><li>Reduced admissions-model bias 14% (equal opportunity difference) without losing AUC, and improved dropout-risk F1 by 20%.</li></ul>
+        
+      </div>
+    </li>
+    <li class="role">
+      <p class="role__when"><time>Jan 2023</time> – <time>Aug 2024</time></p>
+      <div class="role__body">
+        <div class="role__head">
+          <span class="logo logo--lg" aria-hidden="true"><img src="assets/logos/icici-lombard.svg" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="role__title">Software Engineer, Data &amp; ML</h3>
+            <p class="role__org">ICICI Lombard, Mumbai, India</p>
+          </div>
+        </div>
+        <p class="role__summary">Streaming and batch insurance data, fraud MLOps and governed LLM assistants.</p>
+        <ul class="role__list"><li>Built a streaming and batch data platform on Databricks and Delta Lake, cutting batch runtime from 6 to 2.5 hours and reporting lag by 2 days.</li><li>Built the MLOps lifecycle for XGBoost fraud models, cutting manual claim review 50%.</li><li>Built KnowledgeBot, a customer RAG assistant that cut time-to-answer 80%.</li><li>Modernized a Teams HR chatbot into a TypeScript LLM orchestrator, lifting first-attempt success from 65% to 92%.</li></ul>
+        <p class="role__cases"><span>Case studies:</span> <a href="#work/knowledgebot" class="chip-link">KnowledgeBot</a> <a href="#work/hr-bot" class="chip-link">HR assistant</a> <a href="#work/fraud" class="chip-link">Fraud MLOps</a></p>
+      </div>
+    </li>
+    <li class="role">
+      <p class="role__when"><time>Aug 2020</time> – <time>Jan 2023</time></p>
+      <div class="role__body">
+        <div class="role__head">
+          <span class="logo logo--lg" aria-hidden="true"><img src="assets/logos/cloudfronts.svg" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3 class="role__title">Software Engineer</h3>
+            <p class="role__org">CloudFronts Technologies, Jersey City, NJ (remote)</p>
+          </div>
+        </div>
+        <p class="role__summary">Integrations, data migrations and edge delivery for Microsoft partner clients.</p>
+        <ul class="role__list"><li>Built event-driven CRM-to-ERP integrations in Java and C# with idempotent consumers and dead-letter queues, cutting costs 40%.</li><li>Migrated 100+ on-premises SQL Server systems to Azure Data Factory, Lakehouse and Power BI, reducing VM costs 45%.</li><li>Served as designated responsible individual for production data services, leading a 10-engineer on-call rotation.</li></ul>
+        <p class="role__cases"><span>Case studies:</span> <a href="#work/integration" class="chip-link">CRM/ERP integration</a> <a href="#work/akamai" class="chip-link">Akamai migration</a></p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="section wrap" id="projects" aria-labelledby="proj-title">
+  <div class="section__head">
+    <h2 id="proj-title">Projects</h2>
+    <p class="section__lede">Things I've built on my own time. Stars and update dates come live from GitHub.</p>
+  </div>
+  <div class="toolbar">
+    
+  <div class="filters" role="group" aria-label="Filter projects" data-filter-for="project-list">
+    <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter" data-filter="llm" aria-pressed="false">LLMs &amp; agents</button><button type="button" class="filter" data-filter="serving" aria-pressed="false">ML serving</button><button type="button" class="filter" data-filter="data" aria-pressed="false">Data</button><button type="button" class="filter" data-filter="backend" aria-pressed="false">Backend</button><button type="button" class="filter" data-filter="vision" aria-pressed="false">Vision &amp; ML</button>
+  </div>
+    <label class="search">
+      <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>
+      <span class="sr-only">Search projects</span>
+      <input type="search" id="project-search" placeholder="Search projects" autocomplete="off">
+    </label>
+  </div>
+  <ul class="projects" id="project-list">
+    
+  <li class="project" data-tags="llm" data-repo="llama3-finetuning-and-evaluation" data-search="llama 3 fine-tuning and evaluation llama3-finetuning-and-evaluation qlora fine-tuning of llama-3.2-1b-instruct for dialogue summarization with completion-only training, scored with rouge and bertscore and served through vllm. pytorch trl peft vllm">
+    <div class="project__top">
+      <p class="project__repo">llama3-finetuning-and-evaluation</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/vllm.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/llama3-finetuning-and-evaluation" class="project__link" target="_blank" rel="noopener">Llama 3 fine-tuning and evaluation</a></h3>
+    <p class="project__desc">QLoRA fine-tuning of Llama-3.2-1B-Instruct for dialogue summarization with completion-only training, scored with ROUGE and BERTScore and served through vLLM.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span>PyTorch</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span>TRL</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span>PEFT</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/vllm.svg" alt="" loading="lazy" decoding="async"></span>vLLM</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="llm" data-repo="Efficiently-train-LLMs-with-LoRA-and-Hugging_Face" data-search="an 11b model on a single gpu efficiently-train-llms-with-lora-and-hugging_face fine-tuned flan-t5-xxl for summarization on one gpu with lora adapters and int-8 quantization, about 8× less vram than full fine-tuning. pytorch lora hugging face">
+    <div class="project__top">
+      <p class="project__repo">Efficiently-train-LLMs-with-LoRA-and-Hugging_Face</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/Efficiently-train-LLMs-with-LoRA-and-Hugging_Face" class="project__link" target="_blank" rel="noopener">An 11B model on a single GPU</a></h3>
+    <p class="project__desc">Fine-tuned FLAN-T5-XXL for summarization on one GPU with LoRA adapters and int-8 quantization, about 8× less VRAM than full fine-tuning.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span>PyTorch</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span>LoRA</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span>Hugging Face</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="llm data" data-repo="FinReport-AI" data-search="finreport ai finreport-ai a rag question-answering system over sec filings and financial news, with a flask api for model selection and prompt tuning. flask transformers postgresql docker">
+    <div class="project__top">
+      <p class="project__repo">FinReport-AI</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/flask.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/postgresql.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/FinReport-AI" class="project__link" target="_blank" rel="noopener">FinReport AI</a></h3>
+    <p class="project__desc">A RAG question-answering system over SEC filings and financial news, with a Flask API for model selection and prompt tuning.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/flask.svg" alt="" loading="lazy" decoding="async"></span>Flask</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span>Transformers</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/postgresql.svg" alt="" loading="lazy" decoding="async"></span>PostgreSQL</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/docker.svg" alt="" loading="lazy" decoding="async"></span>Docker</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="llm" data-repo="yahoo-finance-mcp-server" data-search="yahoo finance mcp server yahoo-finance-mcp-server gives claude desktop live quotes, price history and multi-stock comparison through model context protocol tools. python mcp yfinance">
+    <div class="project__top">
+      <p class="project__repo">yahoo-finance-mcp-server</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/mcp.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/yahoo.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/yahoo-finance-mcp-server" class="project__link" target="_blank" rel="noopener">Yahoo Finance MCP server</a></h3>
+    <p class="project__desc">Gives Claude Desktop live quotes, price history and multi-stock comparison through Model Context Protocol tools.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mcp.svg" alt="" loading="lazy" decoding="async"></span>MCP</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/yahoo.svg" alt="" loading="lazy" decoding="async"></span>yfinance</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="llm backend" data-repo="github-mcp-server-py" data-search="github mcp server github-mcp-server-py exposes the github api to any mcp client as typed tools for repositories, files and users. python mcp github api">
+    <div class="project__top">
+      <p class="project__repo">github-mcp-server-py</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/mcp.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/github.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/github-mcp-server-py" class="project__link" target="_blank" rel="noopener">GitHub MCP server</a></h3>
+    <p class="project__desc">Exposes the GitHub API to any MCP client as typed tools for repositories, files and users.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mcp.svg" alt="" loading="lazy" decoding="async"></span>MCP</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/github.svg" alt="" loading="lazy" decoding="async"></span>GitHub API</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="llm" data-repo="RAGAS-evaluate-Retrieval-Augmented-Generation-systems" data-search="rag evaluation with ragas ragas-evaluate-retrieval-augmented-generation-systems baseline faithfulness, answer relevancy and context precision scores for iterating on a retrieval pipeline. python ragas">
+    <div class="project__top">
+      <p class="project__repo">RAGAS-evaluate-Retrieval-Augmented-Generation-systems</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/ragas.png" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/RAGAS-evaluate-Retrieval-Augmented-Generation-systems" class="project__link" target="_blank" rel="noopener">RAG evaluation with RAGAS</a></h3>
+    <p class="project__desc">Baseline faithfulness, answer relevancy and context precision scores for iterating on a retrieval pipeline.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/ragas.png" alt="" loading="lazy" decoding="async"></span>RAGAS</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="serving backend" data-repo="Scaling-PyTorch-model-on-FastAPI" data-search="scaling pytorch on fastapi scaling-pytorch-model-on-fastapi cpu-optimized model serving, benchmarked across batch sizes and concurrency to find the best p99 latency under load. pytorch fastapi">
+    <div class="project__top">
+      <p class="project__repo">Scaling-PyTorch-model-on-FastAPI</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/fastapi.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/Scaling-PyTorch-model-on-FastAPI" class="project__link" target="_blank" rel="noopener">Scaling PyTorch on FastAPI</a></h3>
+    <p class="project__desc">CPU-optimized model serving, benchmarked across batch sizes and concurrency to find the best p99 latency under load.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span>PyTorch</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/fastapi.svg" alt="" loading="lazy" decoding="async"></span>FastAPI</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="backend" data-repo="gobench" data-search="gobench gobench the same rest api in go, node.js and python under identical load. go (gin) delivered 4.6× the throughput of fastapi at 100 concurrent users. go node.js fastapi docker">
+    <div class="project__top">
+      <p class="project__repo">gobench</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/go.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/nodejs.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/fastapi.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/gobench" class="project__link" target="_blank" rel="noopener">gobench</a></h3>
+    <p class="project__desc">The same REST API in Go, Node.js and Python under identical load. Go (Gin) delivered 4.6× the throughput of FastAPI at 100 concurrent users.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/go.svg" alt="" loading="lazy" decoding="async"></span>Go</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/nodejs.svg" alt="" loading="lazy" decoding="async"></span>Node.js</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/fastapi.svg" alt="" loading="lazy" decoding="async"></span>FastAPI</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/docker.svg" alt="" loading="lazy" decoding="async"></span>Docker</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="backend" data-repo="k8s-task-api" data-search="kubernetes task api k8s-task-api a fastapi service containerized and deployed to kubernetes with deployment and service manifests, scaled across replicas. fastapi docker kubernetes">
+    <div class="project__top">
+      <p class="project__repo">k8s-task-api</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/fastapi.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/docker.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/kubernetes.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/k8s-task-api" class="project__link" target="_blank" rel="noopener">Kubernetes task API</a></h3>
+    <p class="project__desc">A FastAPI service containerized and deployed to Kubernetes with Deployment and Service manifests, scaled across replicas.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/fastapi.svg" alt="" loading="lazy" decoding="async"></span>FastAPI</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/docker.svg" alt="" loading="lazy" decoding="async"></span>Docker</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/kubernetes.svg" alt="" loading="lazy" decoding="async"></span>Kubernetes</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="data" data-repo="Azure-Real-Time-Weather-Analytics-Alerting-System" data-search="real-time weather analytics on azure azure-real-time-weather-analytics-alerting-system live weather data through event hubs, stream analytics and data lake into fabric and power bi, with alerting. event hubs stream analytics fabric power bi">
+    <div class="project__top">
+      <p class="project__repo">Azure-Real-Time-Weather-Analytics-Alerting-System</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/powerbi.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/Azure-Real-Time-Weather-Analytics-Alerting-System" class="project__link" target="_blank" rel="noopener">Real-time weather analytics on Azure</a></h3>
+    <p class="project__desc">Live weather data through Event Hubs, Stream Analytics and Data Lake into Fabric and Power BI, with alerting.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Event Hubs</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Stream Analytics</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span>Fabric</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/powerbi.svg" alt="" loading="lazy" decoding="async"></span>Power BI</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="vision" data-repo="TensorFlow-Federated-Learning-Project" data-search="federated learning on emnist tensorflow-federated-learning-project federated averaging across 10 decentralized clients without sharing raw data, with non-iid analysis per client. tensorflow federated tensorboard">
+    <div class="project__top">
+      <p class="project__repo">TensorFlow-Federated-Learning-Project</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/tensorflow.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/TensorFlow-Federated-Learning-Project" class="project__link" target="_blank" rel="noopener">Federated learning on EMNIST</a></h3>
+    <p class="project__desc">Federated Averaging across 10 decentralized clients without sharing raw data, with non-IID analysis per client.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/tensorflow.svg" alt="" loading="lazy" decoding="async"></span>TensorFlow Federated</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/tensorflow.svg" alt="" loading="lazy" decoding="async"></span>TensorBoard</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="vision" data-repo="Car-Damage-Detection" data-search="car damage detection car-damage-detection yolov8 detection and severity scoring for dents, scratches and cracks, feeding a repair-cost estimate. yolov8 opencv">
+    <div class="project__top">
+      <p class="project__repo">Car-Damage-Detection</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/opencv.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/Car-Damage-Detection" class="project__link" target="_blank" rel="noopener">Car damage detection</a></h3>
+    <p class="project__desc">YOLOv8 detection and severity scoring for dents, scratches and cracks, feeding a repair-cost estimate.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li>YOLOv8</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/opencv.svg" alt="" loading="lazy" decoding="async"></span>OpenCV</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="vision data" data-repo="credit-card-fraud-detection-isolation-forest" data-search="fraud detection with isolation forest credit-card-fraud-detection-isolation-forest unsupervised anomaly detection on highly imbalanced transactions, tuned and evaluated on precision-recall. scikit-learn">
+    <div class="project__top">
+      <p class="project__repo">credit-card-fraud-detection-isolation-forest</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/sklearn.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/credit-card-fraud-detection-isolation-forest" class="project__link" target="_blank" rel="noopener">Fraud detection with Isolation Forest</a></h3>
+    <p class="project__desc">Unsupervised anomaly detection on highly imbalanced transactions, tuned and evaluated on precision-recall.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/sklearn.svg" alt="" loading="lazy" decoding="async"></span>scikit-learn</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      
+    </p>
+  </li>
+  <li class="project" data-tags="backend" data-repo="netflix-clone-mern" data-search="moviehub netflix-clone-mern a full-stack movie discovery app with jwt auth, an express api, mongodb and a react front end. mongodb express react node.js">
+    <div class="project__top">
+      <p class="project__repo">netflix-clone-mern</p>
+      <span class="project__logos"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/mongodb.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/express.svg" alt="" loading="lazy" decoding="async"></span><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/react.svg" alt="" loading="lazy" decoding="async"></span></span>
+    </div>
+    <h3 class="project__name"><a href="https://github.com/JAIS0N/netflix-clone-mern" class="project__link" target="_blank" rel="noopener">MovieHub</a></h3>
+    <p class="project__desc">A full-stack movie discovery app with JWT auth, an Express API, MongoDB and a React front end.</p>
+    <ul class="stack stack--small" aria-label="Stack"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mongodb.svg" alt="" loading="lazy" decoding="async"></span>MongoDB</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/express.svg" alt="" loading="lazy" decoding="async"></span>Express</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/react.svg" alt="" loading="lazy" decoding="async"></span>React</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/nodejs.svg" alt="" loading="lazy" decoding="async"></span>Node.js</li></ul>
+    <p class="project__foot">
+      <span class="project__stats" data-stats></span>
+      <a href="https://netflix-clone-mern-three.vercel.app/" class="text-link" target="_blank" rel="noopener">Live demo <svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+    </p>
+  </li>
+  </ul>
+  <p class="empty" id="project-empty" hidden>No projects match that search. Try a tool name like “FastAPI” or clear the filter.</p>
+  <p class="more-repos"><a href="https://github.com/JAIS0N?tab=repositories" class="text-link" target="_blank" rel="noopener">See every repository on GitHub <svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></p>
+</section>
+
+<section class="section wrap" id="open-source" aria-labelledby="oss-title">
+  <div class="section__head">
+    <h2 id="oss-title">Open source</h2>
+    <p class="section__lede">Bugs and documentation drift I've found and reported upstream.</p>
+  </div>
+  <ul class="oss">
+    
+    <li class="oss__item">
+      <p class="oss__project"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/nvidia.svg" alt="" loading="lazy" decoding="async"></span><span>NVIDIA Cloud Functions CLI</span></p>
+      <h3 class="oss__title">Found a unit test that hung on an SSH host-key prompt</h3>
+      <p class="oss__body">A test cloned a fake repository over real SSH, so on machines without github.com in known_hosts, go test hung. CI hid it because SSH fails fast without a terminal. I reproduced it in a fresh Codespace and proposed a fix; maintainers shipped one in nvcf-cli v1.27.4.</p>
+      <a href="https://github.com/dsx-ai-factory/nvcf/issues/3630" class="text-link" target="_blank" rel="noopener">Issue #3630 <svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+    </li>
+    <li class="oss__item">
+      <p class="oss__project"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/nvidia.svg" alt="" loading="lazy" decoding="async"></span><span>NVIDIA Cloud Functions CLI</span></p>
+      <h3 class="oss__title">Reported five places where the docs and the CLI disagreed</h3>
+      <p class="oss__body">Nonexistent commands in the README and load-testing guide, missing kubectl and Helm version floors the CLI enforces, and broken links in component READMEs.</p>
+      <a href="https://github.com/dsx-ai-factory/nvcf/issues/3625" class="text-link" target="_blank" rel="noopener">Issue #3625 and others <svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+    </li>
+    <li class="oss__item">
+      <p class="oss__project"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/ragas.png" alt="" loading="lazy" decoding="async"></span><span>RAGAS</span></p>
+      <h3 class="oss__title">Reported a footer link pointing to the wrong repository</h3>
+      <p class="oss__body">The website's GitHub link sent visitors to the wrong place; fixed in a linked pull request.</p>
+      <a href="https://github.com/vibrantlabsai/ragas/issues/2762" class="text-link" target="_blank" rel="noopener">Issue #2762 <svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+    </li>
+    <li class="oss__item">
+      <p class="oss__project"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/langfuse.svg" alt="" loading="lazy" decoding="async"></span><span>Langfuse docs</span></p>
+      <h3 class="oss__title">Reported Colab notebooks that didn't render on GitHub</h3>
+      <p class="oss__body">Broken notebook rendering broke code references linked from the documentation site.</p>
+      <a href="https://github.com/langfuse/langfuse-docs/issues/3027" class="text-link" target="_blank" rel="noopener">Issue #3027 <svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
+    </li>
+  </ul>
+</section>
+
+<section class="section wrap" id="skills" aria-labelledby="skills-title">
+  <div class="section__head">
+    <h2 id="skills-title">Tools I work with</h2>
+  </div>
+  <dl class="skills">
+    <div class="skills__row"><dt>Languages</dt><dd><ul class="skill-list"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/python.svg" alt="" loading="lazy" decoding="async"></span>Python</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/typescript.svg" alt="" loading="lazy" decoding="async"></span>TypeScript</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/java.svg" alt="" loading="lazy" decoding="async"></span>Java</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/go.svg" alt="" loading="lazy" decoding="async"></span>Go</li><li>SQL</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/scala.svg" alt="" loading="lazy" decoding="async"></span>Scala</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/csharp.svg" alt="" loading="lazy" decoding="async"></span>C#</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/cpp.svg" alt="" loading="lazy" decoding="async"></span>C++</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/bash.svg" alt="" loading="lazy" decoding="async"></span>Bash</li></ul></dd></div><div class="skills__row"><dt>Agents &amp; LLMs</dt><dd><ul class="skill-list"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/claude.svg" alt="" loading="lazy" decoding="async"></span>Claude</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/openai.svg" alt="" loading="lazy" decoding="async"></span>Azure OpenAI</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/bedrock.svg" alt="" loading="lazy" decoding="async"></span>Amazon Bedrock</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mcp.svg" alt="" loading="lazy" decoding="async"></span>MCP</li><li>Strands Agents</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/langchain.svg" alt="" loading="lazy" decoding="async"></span>LangChain</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/langgraph.svg" alt="" loading="lazy" decoding="async"></span>LangGraph</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pydantic.svg" alt="" loading="lazy" decoding="async"></span>Pydantic AI</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/ollama.svg" alt="" loading="lazy" decoding="async"></span>Ollama</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/vllm.svg" alt="" loading="lazy" decoding="async"></span>vLLM</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span>LoRA / QLoRA</li><li>FAISS</li><li>LLM Guard</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/ragas.png" alt="" loading="lazy" decoding="async"></span>RAGAS</li><li>DeepEval</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/langfuse.svg" alt="" loading="lazy" decoding="async"></span>Langfuse</li></ul></dd></div><div class="skills__row"><dt>Machine learning</dt><dd><ul class="skill-list"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span>PyTorch</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/tensorflow.svg" alt="" loading="lazy" decoding="async"></span>TensorFlow</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/sklearn.svg" alt="" loading="lazy" decoding="async"></span>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/huggingface.svg" alt="" loading="lazy" decoding="async"></span>Hugging Face</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/pytorch.svg" alt="" loading="lazy" decoding="async"></span>TorchScript</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/onnx.svg" alt="" loading="lazy" decoding="async"></span>ONNX Runtime</li><li>SHAP</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mlflow.svg" alt="" loading="lazy" decoding="async"></span>MLflow</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Azure ML</li></ul></dd></div><div class="skills__row"><dt>Data platforms</dt><dd><ul class="skill-list"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/spark.svg" alt="" loading="lazy" decoding="async"></span>Spark</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/databricks.svg" alt="" loading="lazy" decoding="async"></span>Databricks</li><li>Delta Lake</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/kafka.svg" alt="" loading="lazy" decoding="async"></span>Kafka</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/trino.svg" alt="" loading="lazy" decoding="async"></span>Trino</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/airflow.svg" alt="" loading="lazy" decoding="async"></span>Airflow</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/adf.svg" alt="" loading="lazy" decoding="async"></span>Azure Data Factory</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/redshift.svg" alt="" loading="lazy" decoding="async"></span>Redshift</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/glue.svg" alt="" loading="lazy" decoding="async"></span>Glue</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/postgresql.svg" alt="" loading="lazy" decoding="async"></span>PostgreSQL</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/mysql.svg" alt="" loading="lazy" decoding="async"></span>MySQL</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/cosmosdb.svg" alt="" loading="lazy" decoding="async"></span>Cosmos DB</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/redis.svg" alt="" loading="lazy" decoding="async"></span>Redis</li></ul></dd></div><div class="skills__row"><dt>Cloud &amp; infrastructure</dt><dd><ul class="skill-list"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/aws.svg" alt="" loading="lazy" decoding="async"></span>AWS</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>Azure</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/kubernetes.svg" alt="" loading="lazy" decoding="async"></span>Kubernetes (EKS, AKS)</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/docker.svg" alt="" loading="lazy" decoding="async"></span>Docker</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/helm.svg" alt="" loading="lazy" decoding="async"></span>Helm</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/terraform.svg" alt="" loading="lazy" decoding="async"></span>Terraform</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/serverless.svg" alt="" loading="lazy" decoding="async"></span>Serverless Framework</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/lambda.svg" alt="" loading="lazy" decoding="async"></span>Lambda</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/aws-batch.svg" alt="" loading="lazy" decoding="async"></span>AWS Batch</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/harness.svg" alt="" loading="lazy" decoding="async"></span>Harness</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/github-actions.svg" alt="" loading="lazy" decoding="async"></span>GitHub Actions</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/argo.svg" alt="" loading="lazy" decoding="async"></span>ArgoCD</li></ul></dd></div><div class="skills__row"><dt>Reliability &amp; edge</dt><dd><ul class="skill-list"><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/newrelic.svg" alt="" loading="lazy" decoding="async"></span>New Relic</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/opentelemetry.svg" alt="" loading="lazy" decoding="async"></span>OpenTelemetry</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/grafana.svg" alt="" loading="lazy" decoding="async"></span>Grafana</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/prometheus.svg" alt="" loading="lazy" decoding="async"></span>Prometheus</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/cloudwatch.svg" alt="" loading="lazy" decoding="async"></span>CloudWatch</li><li>On-call</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/cloudflare.svg" alt="" loading="lazy" decoding="async"></span>Cloudflare</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/akamai.svg" alt="" loading="lazy" decoding="async"></span>Akamai</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/f5.svg" alt="" loading="lazy" decoding="async"></span>F5 BIG-IP</li><li><span class="logo logo--xs" aria-hidden="true"><img src="assets/logos/azure.svg" alt="" loading="lazy" decoding="async"></span>API Management</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="section wrap" id="about" aria-labelledby="about-title">
+  <div class="section__head">
+    <h2 id="about-title">Education and recognition</h2>
+  </div>
+  <div class="about">
+    <div class="about__col">
+      <ul class="plain-list">
+        
+        <li class="plain-list__item">
+          <span class="logo logo--lg" aria-hidden="true"><img src="assets/logos/csulb.png" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3>MS, Information Systems (AI/ML)</h3>
+            <p class="plain-list__meta">California State University, Long Beach, 2024–2026</p>
+            <p>Coursework in machine learning, deep learning, NLP, big data systems, statistical methods and responsible AI.</p>
+          </div>
+        </li>
+        <li class="plain-list__item">
+          <span class="logo logo--lg" aria-hidden="true"><img src="assets/logos/mumbai.png" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3>BE, Computer Engineering</h3>
+            <p class="plain-list__meta">University of Mumbai (St. Francis Institute of Technology), 2016–2020</p>
+            <p>Data structures and algorithms, operating systems, distributed systems, computer networks and compilers.</p>
+          </div>
+        </li>
       </ul>
-      <p>
-        <a class="btn secondary"
-           href="https://github.com/JAIS0N/FinReport-AI"
-           target="_blank" rel="noopener">View on GitHub</a>
-      </p>
-    </article>
-
-    <!-- Yahoo Finance MCP -->
-    <article class="card">
-      <img src="https://companieslogo.com/img/orig/yahoo-finance-e577cb16.png?t=1720244494"
-           alt="Yahoo logo"
-           style="height:38px; margin-bottom:.6rem;">
-      <h3>Yahoo Finance MCP Server</h3>
-      <p class="meta">Python · MCP · yfinance · Claude API · Tooling</p>
-      <ul class="list">
-        <li>Built a custom <strong>Model Context Protocol (MCP) server</strong> that connects Claude Desktop with live Yahoo Finance data for interactive financial analysis.</li>
-        <li>Implemented reusable tools for <strong>real-time quote lookup, historical price retrieval, CSV export, and multi-stock comparison</strong> through structured tool interfaces.</li>
-        <li>Designed the server over <strong>stdin/stdout MCP transport</strong>, enabling AI clients to invoke market-data operations programmatically with clean request-response contracts.</li>
-        <li>Packaged the project using modern Python tooling with <strong>uv</strong> and a modular architecture to improve maintainability, local development, and extensibility.</li>
+      <ul class="plain-list plain-list--compact">
+        
+        <li class="plain-list__item">
+          <span class="logo logo--md" aria-hidden="true"><img src="assets/logos/csulb.png" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3>Graduate Student Honors</h3>
+            <p class="plain-list__meta">CSULB, 2026</p>
+            <p>Selected from across the graduate program for academic excellence, professional achievement and contributions to the discipline.</p>
+          </div>
+        </li>
+        <li class="plain-list__item">
+          <span class="logo logo--md" aria-hidden="true"><img src="assets/logos/google.svg" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3>Hackathon judge</h3>
+            <p class="plain-list__meta">Hackniche 2.0, Google Developer Student Club, 2024</p>
+            <p>Judged AI and cloud projects from 1,300+ participants on scalability, creativity and technical execution.</p>
+          </div>
+        </li>
+        <li class="plain-list__item">
+          <span class="logo logo--md" aria-hidden="true"><img src="assets/logos/meta.svg" alt="" loading="lazy" decoding="async"></span>
+          <div>
+            <h3>Llama Hackathon participant</h3>
+            <p class="plain-list__meta">Meta, 2025</p>
+            <p>Built WikiFace and fine-tuned Llama 3 on AWS p5 instances.</p>
+          </div>
+        </li>
+        <li class="plain-list__item">
+          <span class="logo logo--md logo--blank" aria-hidden="true"></span>
+          <div>
+            <h3>Speaker</h3>
+            <p class="plain-list__meta">DynamicsCon 2021</p>
+            <p>Presented a Microsoft Power Apps seminar for the Dynamics user community.</p>
+          </div>
+        </li>
       </ul>
-      <p>
-        <a class="btn secondary"
-           href="https://github.com/JAIS0N/yahoo-finance-mcp-server"
-           target="_blank" rel="noopener">View on GitHub</a>
-      </p>
-    </article>
-
-    <!-- GitHub MCP -->
-    <article class="card">
-      <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
-           alt="GitHub logo"
-           style="height:38px; margin-bottom:.6rem;">
-      <h3>GitHub MCP Server</h3>
-      <p class="meta">Python · MCP · PyGithub · REST API · Claude Desktop · Automation</p>
-      <ul class="list">
-        <li>Developed a custom <strong>MCP server</strong> that lets Claude Desktop interact directly with the <strong>GitHub API</strong> for repository exploration and workflow automation.</li>
-        <li>Implemented tools to fetch <strong>repository structures, file contents, user metadata, branch details, and issue information</strong> across public GitHub projects.</li>
-        <li>Enabled automation workflows including <strong>branch creation, pull request generation, and issue creation</strong> using the <strong>PyGithub</strong> SDK with structured error handling.</li>
-        <li>Secured authentication through <strong>Personal Access Tokens</strong> and packaged the server with modern Python project tooling for isolated, production-ready local execution.</li>
+    </div>
+    <div class="about__col">
+      <h3 class="certs__title" id="certs">Certifications</h3>
+      <ul class="certs">
+        
+        <li><a href="https://credential.nvidia.com/b99d7979-697e-41b2-94b8-4306fc9f365d" class="certs__link" target="_blank" rel="noopener" aria-label="Verify NVIDIA-Certified Associate: AI Infrastructure and Operations"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/nvidia.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">NVIDIA-Certified Associate: AI Infrastructure and Operations</span><span class="certs__meta">NVIDIA, 2026</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credly.com/badges/fd380bb5-4950-4f97-8e8a-c435115260cf/public_url" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Azure Developer Associate (AZ-204)"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Azure Developer Associate (AZ-204)</span><span class="certs__meta">Microsoft, 2023</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credly.com/badges/c771887b-335f-437d-b7be-7d2e52e3c119/public_url" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Azure Data Engineer Associate (DP-203)"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Azure Data Engineer Associate (DP-203)</span><span class="certs__meta">Microsoft, 2022</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://learn.microsoft.com/en-in/users/jaisonm/credentials/397dbee3a3ab09d8" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Fabric Analytics Engineer Associate (DP-600)"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Fabric Analytics Engineer Associate (DP-600)</span><span class="certs__meta">Microsoft, 2024</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://credentials.databricks.com/1c8f683d-8721-4fbc-9c83-17d784a8052c" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Databricks Lakehouse Fundamentals"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/databricks.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Databricks Lakehouse Fundamentals</span><span class="certs__meta">Databricks, 2023</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credly.com/badges/969e9ef8-f21e-4972-856b-3b64fa20ba09/linked_in_profile" class="certs__link" target="_blank" rel="noopener" aria-label="Verify AWS Academy Cloud Foundations"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/aws.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">AWS Academy Cloud Foundations</span><span class="certs__meta">AWS, 2024</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.skills.google/public_profiles/0e114216-66e4-4a55-bbd0-e05516bcbe02/badges/2350781" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Build and Optimize Data Warehouses with BigQuery"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/google-cloud.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Build and Optimize Data Warehouses with BigQuery</span><span class="certs__meta">Google Cloud, 2022</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/X1Z2YTWC39WU" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Google AI Specialization"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/google.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Google AI Specialization</span><span class="certs__meta">Google, Coursera</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://verify.skilljar.com/c/ww5f8jca6ngj" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Dataiku Core Designer"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/dataiku.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Dataiku Core Designer</span><span class="certs__meta">Dataiku, 2023</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credly.com/badges/8a820bcd-e4ea-4d69-9761-bf46cd097a88/public_url" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Azure AI Fundamentals (AI-900)"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Azure AI Fundamentals (AI-900)</span><span class="certs__meta">Microsoft, 2021</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credly.com/badges/3d159c88-3314-44f2-a8a8-af93ed9dd2e5/public_url" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Security, Compliance, and Identity Fundamentals (SC-900)"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Security, Compliance, and Identity Fundamentals (SC-900)</span><span class="certs__meta">Microsoft, 2022</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credly.com/badges/697a81e8-47be-4aab-99e3-8fdb852652cf/public_url" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Azure Data Fundamentals (DP-900)"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Azure Data Fundamentals (DP-900)</span><span class="certs__meta">Microsoft, 2021</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credly.com/earner/earned/badge/37ad4357-1b97-4d75-b97e-862c5a7e3313" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Power Platform Fundamentals (PL-900)"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Power Platform Fundamentals (PL-900)</span><span class="certs__meta">Microsoft, 2022</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credly.com/badges/cef4a77b-e4d5-4706-abc0-878f51429702/public_url" class="certs__link" target="_blank" rel="noopener" aria-label="Verify Dynamics 365 Fundamentals CRM (MB-910)"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/microsoft.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">Dynamics 365 Fundamentals CRM (MB-910)</span><span class="certs__meta">Microsoft</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
+        <li><a href="https://www.credential.net/4c228e11-9cbc-491c-8c69-6a393ba6296c?key=54756f81f4eb1159fdbeb1ea895c4b72274ac3aae0e63cd24c019d28fd952d83" class="certs__link" target="_blank" rel="noopener" aria-label="Verify AI From the Data Center to the Edge"><span class="logo logo--sm" aria-hidden="true"><img src="assets/logos/intel.svg" alt="" loading="lazy" decoding="async"></span><span class="certs__name">AI From the Data Center to the Edge</span><span class="certs__meta">Intel, 2019</span><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></li>
       </ul>
-      <p>
-        <a class="btn secondary"
-           href="https://github.com/JAIS0N/github-mcp-server-py"
-           target="_blank" rel="noopener">
-           View on GitHub
-        </a>
-      </p>
-    </article>
-
-    <!-- MovieHub -->
-    <article class="card">
-      <img src="https://cdn.simpleicons.org/netflix/E50914"
-           alt="Netflix logo"
-           style="height:38px; margin-bottom:.6rem;">
-      <h3>MovieHub</h3>
-      <p class="meta">React · Node.js · MongoDB · Redis · Docker · Gemini AI</p>
-      <ul class="list">
-        <li>Built a full-stack movie discovery platform with <strong>search, watchlists, OTT availability, and personalized recommendations</strong> inspired by modern streaming applications.</li>
-        <li>Implemented an ML-based recommender using <strong>cosine similarity</strong> over genre, keyword, and metadata feature vectors to deliver relevant movie suggestions.</li>
-        <li>Integrated a <strong>Gemini-powered assistant</strong> to provide contextual movie insights, summaries, and conversational recommendations within the user experience.</li>
-        <li>Deployed a scalable architecture using <strong>Vercel</strong> for the frontend, <strong>Render</strong> for backend services, and <strong>MongoDB Atlas + Redis</strong> for persistence and caching.</li>
-      </ul>
-      <p style="margin-top:0.75rem; display:flex; flex-wrap:wrap; gap:.5rem">
-        <a class="btn secondary" href="https://github.com/JAIS0N/netflix-clone-mern" target="_blank" rel="noopener">
-          GitHub Repo
-        </a>
-        <a class="btn secondary" href="https://netflix-clone-mern-three.vercel.app/" target="_blank" rel="noopener">
-          Live Demo
-        </a>
-      </p>
-    </article>
-
-    <!-- Azure Weather -->
-    <article class="card">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Microsoft_Azure.svg"
-           alt="Microsoft Azure logo"
-           style="height:38px; margin-bottom:.6rem;">
-      <h3>Azure Real-Time Weather Analytics & Alerting System</h3>
-      <p class="meta">Azure · Databricks · Event Hub · Functions · Fabric · KQL · Power BI</p>
-      <ul class="list">
-        <li>Built an end-to-end <strong>real-time weather analytics pipeline</strong> that continuously ingests, processes, and visualizes live weather signals from a public API.</li>
-        <li>Implemented scheduled ingestion with <strong>Azure Functions</strong> and streaming transformations with <strong>Azure Databricks</strong> to publish events into <strong>Azure Event Hub</strong>.</li>
-        <li>Processed streaming data through <strong>Microsoft Fabric Eventstream</strong> and stored it in <strong>KQL (Kusto) databases</strong> for low-latency querying and analytics.</li>
-        <li>Designed a live <strong>Power BI dashboard</strong> with near-real-time reporting and secured the platform using <strong>Azure Key Vault</strong>, managed identities, and role-based access control.</li>
-      </ul>
-      <p>
-        <a class="btn secondary"
-           href="https://github.com/JAIS0N/Azure-Real-Time-Weather-Analytics-Alerting-System"
-           target="_blank" rel="noopener">
-           View on GitHub
-        </a>
-      </p>
-    </article>
-
+      <p class="certs__more">Also: Azure Enterprise Data Analyst (DP-500), Customer Data Platform Specialty (MB-260), Azure Fundamentals (AZ-900), Dynamics 365 ERP Fundamentals (MB-920) and Career Essentials in Generative AI.</p>
+    </div>
   </div>
 </section>
 
-    <!-- Skills -->
-    <section id="skills" aria-labelledby="skills-title">
-      <h2 class="section__title" id="skills-title">Skills</h2>
-      <div class="grid grid--3">
-        <article class="card">
-          <h3>Languages</h3>
-          <div class="chips">
-            <span class="chip">Python</span><span class="chip">Java 17</span><span class="chip">Scala</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">C/C++</span><span class="chip">C#</span><span class="chip">Shell</span>
-          </div>
-        </article>
-        <article class="card">
-          <h3>Data & Storage</h3>
-          <div class="chips">
-            <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Neo4j</span><span class="chip">Snowflake</span><span class="chip">BigQuery</span><span class="chip">S3</span><span class="chip">Redshift</span><span class="chip">HBase/Hive</span><span class="chip">Redis</span>
-          </div>
-        </article>
-        <article class="card">
-          <h3>Pipelines & Orchestration</h3>
-          <div class="chips">
-            <span class="chip">Airflow</span><span class="chip">Kafka</span><span class="chip">Azure Data Factory</span><span class="chip">Azure Functions</span><span class="chip">dbt</span><span class="chip">EMR</span><span class="chip">Trino</span><span class="chip">Flink</span><span class="chip">Iceberg/Delta</span>
-          </div>
-        </article>
-        <article class="card">
-          <h3>Machine Learning</h3>
-          <div class="chips">
-            <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">scikit‑learn</span><span class="chip">Gradient Boosting</span><span class="chip">LangChain</span><span class="chip">Hugging Face</span><span class="chip">OpenCV</span>
-          </div>
-        </article>
-        <article class="card">
-          <h3>Cloud & Infra / Security</h3>
-          <div class="chips">
-            <span class="chip">Azure</span><span class="chip">AWS</span><span class="chip">Linux</span><span class="chip">API Mgmt (APIM)</span><span class="chip">REST/gRPC</span><span class="chip">Front Door (WAF/CDN)</span><span class="chip">App Gateway</span><span class="chip">VNet</span><span class="chip">Key Vault</span><span class="chip">OAuth2/JWT</span>
-          </div>
-        </article>
-        <article class="card">
-          <h3>CI/CD & Quality</h3>
-          <div class="chips">
-            <span class="chip">GitHub</span><span class="chip">Terraform</span><span class="chip">Jenkins</span><span class="chip">Azure DevOps</span><span class="chip">MLflow</span><span class="chip">SonarQube</span><span class="chip">Checkmarx</span><span class="chip">OWASP ZAP</span><span class="chip">Postman</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education" aria-labelledby="edu-title">
-      <h2 class="section__title" id="edu-title">Education</h2>
-      <div class="grid grid--2">
-        <article class="card center" style="flex-direction: column; text-align:center">
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/f/f5/CSU-Longbeach_seal.svg" alt="CSULB logo" class="logo-theme-aware" style="height: 90px" />
-          <h3>California State University, Long Beach</h3>
-          <p class="meta">Master of Science — Information Systems · Aug 2024 – May 2026 (Expected)</p>
-          <p>Coursework: Software Engineering, Machine Learning, Cloud Computing & Distributed Systems, Networks & Security, Big Data Systems.</p>
-        </article>
-        <article class="card center" style="flex-direction: column; text-align:center">
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/en/7/7a/University_of_Mumbai_coat_of_arms.svg" alt="University of Mumbai logo" class="logo-theme-aware" style="height: 90px" />
-          <h3>University of Mumbai</h3>
-          <p class="meta">Bachelor of Engineering — Computer Engineering · Aug 2016 – Oct 2020</p>
-          <p>Coursework: DS&A, OOP (C++/Java), OS, System Design, Compiler Design, Embedded Systems.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Leadership -->
-    <section id="leadership" aria-labelledby="lead-title">
-      <h2 class="section__title" id="lead-title">Leadership & Community</h2>
-      <div class="grid grid--2">
-        <article class="card">
-          <h3>Llama Hackathon & Meta — Participant (2025)</h3>
-          <p>Built <em>WikiFace</em>, a DeepWiki‑inspired platform using Llama‑3 long‑context + chatbot UI to extract and centralize model insights; fine‑tuned on AWS p5s to reduce hallucinations; praised by peers & judges.</p>
-        </article>
-        <article class="card">
-          <h3>Hackniche 2.0 — Judge (Google DSC, 2024)</h3>
-          <p>Evaluated projects from 1,300+ participants (teams of four) on scalability, creativity, and technical execution.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" aria-labelledby="contact-title">
-      <h2 class="section__title" id="contact-title">Contact</h2>
-      <div class="card">
-        <p>Best way to reach me is email. I’m open to software engineering roles (backend/distributed systems), data & ML infrastructure, and full‑time opportunities from 2026.</p>
-        <p>
-          <a class="btn" href="mailto:jaisonfelix.menezes01@student.csulb.edu">Email: jaisonfelix.menezes01@student.csulb.edu</a>
-          <span style="display:inline-block; margin-left:.5rem"></span>
-          <a class="btn secondary" href="https://www.linkedin.com/in/jaisonmenezes/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap">
-      <span>© <span id="year"></span> Jaison Felix Menezes</span>
-      <a href="#top" class="link">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <div class="scroll-top">
-    <a href="#top" class="btn-icon" aria-label="Scroll up"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+<section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="contact__title">Let's talk.</h2>
+  <p class="contact__text">Open to full-time roles in AI/ML engineering, platform and backend. Email is the fastest way to reach me; I reply within a day or two.</p>
+  <div class="contact__actions">
+    <a class="btn btn--primary" href="mailto:menezesjaison@gmail.com"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg><span>Email me</span></a>
+    <button class="btn" type="button" data-copy-email><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span>Copy address</span></button>
+    <a href="https://drive.google.com/file/d/1Lj2lTACEAzf9JFxILOdwZSH5fxbsQFff/view?usp=sharing" class="btn" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg><span>Résumé</span></a>
   </div>
-  <script src="script.js"></script>
+  <ul class="contact__links" aria-label="Profiles">
+    <li><a href="https://www.linkedin.com/in/jaisonmenezes" class="text-link" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="3" /><path d="M7.5 10.5V17" /><circle cx="7.5" cy="7.4" r="0.6" fill="currentColor" /><path d="M11.5 17v-6.5" /><path d="M11.5 13.6c0-1.8 1.2-3.1 2.8-3.1S17 11.7 17 13.6V17" /></svg><span>LinkedIn</span></a></li>
+    <li><a href="https://github.com/JAIS0N" class="text-link" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg><span>GitHub</span></a></li>
+    <li><a href="https://leetcode.com/u/menezesjaison/" class="text-link" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" /></svg><span>LeetCode</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© <span data-year>2026</span> Jaison Felix Menezes. Long Beach, CA.</p>
+    <p class="site-footer__hint">Press <kbd data-mod-key>Ctrl K</kbd> to search, or <kbd>?</kbd> for shortcuts.</p>
+    <a href="#top" class="text-link"><svg class="icon icon--sm" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg> Back to top</a>
+  </div>
+</footer>
+
+<dialog class="drawer" id="case-drawer" aria-labelledby="drawer-title">
+  <div class="drawer__bar">
+    <p class="drawer__crumb">Selected work</p>
+    <div class="drawer__nav">
+      <button type="button" class="icon-btn" data-drawer-step="-1" aria-label="Previous case study"><span aria-hidden="true">‹</span></button>
+      <button type="button" class="icon-btn" data-drawer-step="1" aria-label="Next case study"><span aria-hidden="true">›</span></button>
+      <button type="button" class="icon-btn" data-drawer-copy aria-label="Copy link to this case study"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg></button>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+    </div>
+  </div>
+  <div class="drawer__content" id="drawer-content" tabindex="-1"></div>
+</dialog>
+
+<dialog class="palette" id="palette" aria-label="Search the site and run commands">
+  <div class="palette__field">
+    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>
+    <input type="text" id="palette-input" placeholder="Jump to a section, project or action" autocomplete="off" spellcheck="false"
+      role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="palette__list" id="palette-list" role="listbox" aria-label="Results"></ul>
+  <p class="palette__empty" id="palette-empty" hidden>No matches. Try “RAG”, “Kubernetes” or “résumé”.</p>
+  <p class="palette__foot"><kbd>↑</kbd><kbd>↓</kbd> to move <kbd>Enter</kbd> to open</p>
+</dialog>
+
+<dialog class="shortcuts" id="shortcuts" aria-labelledby="shortcuts-title">
+  <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+  <dl>
+    <div><dt><kbd data-mod-key>Ctrl K</kbd> or <kbd>/</kbd></dt><dd>Search and commands</dd></div>
+    <div><dt><kbd>t</kbd></dt><dd>Switch light and dark theme</dd></div>
+    <div><dt><kbd>g</kbd> then <kbd>w</kbd>, <kbd>e</kbd>, <kbd>p</kbd>, <kbd>c</kbd></dt><dd>Go to work, experience, projects, contact</dd></div>
+    <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next case study, when one is open</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Close</dd></div>
+  </dl>
+  <button type="button" class="btn" data-close>Done</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="site-data">{"email":"menezesjaison@gmail.com","resume":"https://drive.google.com/file/d/1Lj2lTACEAzf9JFxILOdwZSH5fxbsQFff/view?usp=sharing","githubUser":"JAIS0N","links":{"github":"https://github.com/JAIS0N","linkedin":"https://www.linkedin.com/in/jaisonmenezes","leetcode":"https://leetcode.com/u/menezesjaison/"},"sections":[["top","Home"],["work","Selected work"],["experience","Experience"],["projects","Projects"],["open-source","Open source"],["skills","Tools I work with"],["about","Education and recognition"],["certs","Certifications"],["contact","Contact"]],"cases":[{"id":"pfti","title":"PFTI: agents that warn each other about failures","org":"CSULB research","keywords":"A runtime layer that turns one agent's tool failure into a warning for the next agent about to make the same mistake. Python Ollama Qwen 2.5 Llama 3.1 PyTest pandas SciPy agents"},{"id":"rci","title":"An AI first responder for production incidents","org":"Ancestry","keywords":"A planner agent and about 40 specialist analyzers investigate an alert in parallel and return an evidence-backed probable root cause. Claude Strands Agents MCP New Relic FastAPI SQS EKS MySQL S3 OpenTelemetry agents reliability"},{"id":"header-compliance","title":"Header-propagation auditing in GitHub CI","org":"Ancestry","keywords":"A CI check that proves request and tenant headers actually reach outbound calls, using code graphs first and an LLM only when it's ambiguous. Python tree-sitter SQLite GitHub Actions Langfuse AWS Lambda Terraform Harness agents reliability"},{"id":"pii","title":"PII detection in production logs, without the noise","org":"Ancestry","keywords":"Redesigned a model-first PII classifier into a hybrid pipeline: dedupe, rules, then models only where judgment is needed. Go Python BERT Azure OpenAI AWS Batch EventBridge MySQL Grafana agents data"},{"id":"knowledgebot","title":"KnowledgeBot: a customer-facing insurance RAG assistant","org":"ICICI Lombard","keywords":"Grounded answers about coverage, exclusions and claims, with PII and prompt-injection scanning on the way in and out. Python LangChain FAISS Azure OpenAI LLM Guard RAGAS Redis MongoDB Atlas agents"},{"id":"hr-bot","title":"From LUIS intents to a governed LLM HR assistant","org":"ICICI Lombard","keywords":"A Teams chatbot where the LLM only routes requests; typed schemas, identity and policy decide what actually runs. TypeScript Teams SDK Azure OpenAI Zod Entra ID API Management DeepEval GitHub Actions agents"},{"id":"governance","title":"Observability governance across 5,000+ stacks","org":"Ancestry","keywords":"A weekly multi-agent sweep that checks each service is instrumented, reporting, and covering the endpoints its code exposes. Python Claude Haiku Claude Sonnet New Relic AWS Batch Fargate EventBridge agents reliability"},{"id":"cpu","title":"A CPU right-sizing agent that checks before it cuts","org":"Ancestry","keywords":"A headless Kiro agent that reads telemetry, deploy config and code to say whether wasted CPU is a platform problem, a code problem, or both. Kiro New Relic MCP Python Fargate EKS Java Node.js agents reliability"},{"id":"genomic","title":"3× faster genomic CNN inference","org":"Ancestry","keywords":"Took a genomic classifier from eager PyTorch to TorchScript and ONNX Runtime behind an async, privacy-safe API. PyTorch TorchScript ONNX Runtime FastAPI Pydantic Docker ml"},{"id":"scia","title":"A supply chain assistant that answers with governed dashboards","org":"Amazon","keywords":"Planners type messy questions; Claude on Bedrock picks the right approved QuickSight visual and filters, checked before anything renders. Amazon Bedrock Claude Sonnet QuickSight Athena Glue S3 agents data"},{"id":"trino","title":"Ad-hoc SQL in minutes with Trino on EKS","org":"Amazon","keywords":"Federated SQL over S3 and PostgreSQL for First-Mile analysts, tuned and hardened after a worker out-of-memory incident. Trino Amazon EKS Helm S3 Glue PostgreSQL Parquet data reliability"},{"id":"fraud","title":"MLOps for motor fraud models","org":"ICICI Lombard","keywords":"The train, gate, shadow, promote and roll back lifecycle for XGBoost fraud and theft models, with SHAP reason codes for investigators. XGBoost SHAP Azure ML MLflow PyTest GitHub Actions Azure Functions ml reliability"},{"id":"akamai","title":"Moving a multi-domain web estate to Akamai","org":"CloudFronts","keywords":"Migrated a U.S. smart-electronics client from Azure Front Door to Akamai with staged validation and four levels of rollback. Akamai Azure Front Door Cloudlets WAF DNS reliability"},{"id":"integration","title":"Event-driven CRM and ERP integration","org":"CloudFronts","keywords":"Connected Salesforce and Dynamics 365 to SAP, Business Central and NAV, from lead to invoice, with messaging that survives outages. Java Spring Boot C# Azure Functions Service Bus RabbitMQ API Management data"}],"projects":[{"repo":"llama3-finetuning-and-evaluation","name":"Llama 3 fine-tuning and evaluation","keywords":"QLoRA fine-tuning of Llama-3.2-1B-Instruct for dialogue summarization with completion-only training, scored with ROUGE and BERTScore and served through vLLM. PyTorch TRL PEFT vLLM"},{"repo":"Efficiently-train-LLMs-with-LoRA-and-Hugging_Face","name":"An 11B model on a single GPU","keywords":"Fine-tuned FLAN-T5-XXL for summarization on one GPU with LoRA adapters and int-8 quantization, about 8× less VRAM than full fine-tuning. PyTorch LoRA Hugging Face"},{"repo":"FinReport-AI","name":"FinReport AI","keywords":"A RAG question-answering system over SEC filings and financial news, with a Flask API for model selection and prompt tuning. Flask Transformers PostgreSQL Docker"},{"repo":"yahoo-finance-mcp-server","name":"Yahoo Finance MCP server","keywords":"Gives Claude Desktop live quotes, price history and multi-stock comparison through Model Context Protocol tools. Python MCP yfinance"},{"repo":"github-mcp-server-py","name":"GitHub MCP server","keywords":"Exposes the GitHub API to any MCP client as typed tools for repositories, files and users. Python MCP GitHub API"},{"repo":"RAGAS-evaluate-Retrieval-Augmented-Generation-systems","name":"RAG evaluation with RAGAS","keywords":"Baseline faithfulness, answer relevancy and context precision scores for iterating on a retrieval pipeline. Python RAGAS"},{"repo":"Scaling-PyTorch-model-on-FastAPI","name":"Scaling PyTorch on FastAPI","keywords":"CPU-optimized model serving, benchmarked across batch sizes and concurrency to find the best p99 latency under load. PyTorch FastAPI"},{"repo":"gobench","name":"gobench","keywords":"The same REST API in Go, Node.js and Python under identical load. Go (Gin) delivered 4.6× the throughput of FastAPI at 100 concurrent users. Go Node.js FastAPI Docker"},{"repo":"k8s-task-api","name":"Kubernetes task API","keywords":"A FastAPI service containerized and deployed to Kubernetes with Deployment and Service manifests, scaled across replicas. FastAPI Docker Kubernetes"},{"repo":"Azure-Real-Time-Weather-Analytics-Alerting-System","name":"Real-time weather analytics on Azure","keywords":"Live weather data through Event Hubs, Stream Analytics and Data Lake into Fabric and Power BI, with alerting. Event Hubs Stream Analytics Fabric Power BI"},{"repo":"TensorFlow-Federated-Learning-Project","name":"Federated learning on EMNIST","keywords":"Federated Averaging across 10 decentralized clients without sharing raw data, with non-IID analysis per client. TensorFlow Federated TensorBoard"},{"repo":"Car-Damage-Detection","name":"Car damage detection","keywords":"YOLOv8 detection and severity scoring for dents, scratches and cracks, feeding a repair-cost estimate. YOLOv8 OpenCV"},{"repo":"credit-card-fraud-detection-isolation-forest","name":"Fraud detection with Isolation Forest","keywords":"Unsupervised anomaly detection on highly imbalanced transactions, tuned and evaluated on precision-recall. scikit-learn"},{"repo":"netflix-clone-mern","name":"MovieHub","keywords":"A full-stack movie discovery app with JWT auth, an Express API, MongoDB and a React front end. MongoDB Express React Node.js"}]}</script>
+<script src="assets/js/site.js?v=mxbi4k64" defer></script>
 </body>
 </html>

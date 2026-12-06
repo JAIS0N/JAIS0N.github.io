@@ -1,0 +1,1169 @@
+{
+  "site": {
+    "url": "https://jais0n.github.io/",
+    "title": "Jaison Felix Menezes | AI, platform and data engineer",
+    "description": "Jaison Felix Menezes builds reliable AI agents, observability tooling, and data platforms. AI researcher at CSULB; previously Ancestry, Amazon, ICICI Lombard and CloudFronts.",
+    "ogImage": "https://jais0n.github.io/assets/og.png"
+  },
+  "person": {
+    "name": "Jaison Felix Menezes",
+    "shortName": "Jaison",
+    "location": "Long Beach, CA",
+    "email": "menezesjaison@gmail.com",
+    "resume": "https://drive.google.com/file/d/1Lj2lTACEAzf9JFxILOdwZSH5fxbsQFff/view?usp=sharing",
+    "links": {
+      "github": "https://github.com/JAIS0N",
+      "linkedin": "https://www.linkedin.com/in/jaisonmenezes",
+      "leetcode": "https://leetcode.com/u/menezesjaison/"
+    },
+    "githubUser": "JAIS0N"
+  },
+  "hero": {
+    "headline": "I build AI systems that catch their own failures, and the platforms underneath them.",
+    "intro": "I'm a part-time AI researcher at Cal State Long Beach, studying how agents in a multi-agent LLM system can learn from each other's tool failures instead of repeating them. Before that I built agentic observability tools at Ancestry, governed LLM analytics at Amazon, and insurance data and ML platforms at ICICI Lombard.",
+    "availability": "Open to full-time roles in AI/ML engineering, platform and backend"
+  },
+  "trace": {
+    "title": "PFTI, replayed",
+    "caption": "My current research in one trace: a failure becomes a signature, and the next agent gets warned before it makes the same call.",
+    "result": "In one comparison, repeated peer failures fell from 56 to 3.",
+    "rows": [
+      {
+        "agent": "agent-a",
+        "call": "write_file(\"/data/out/report.csv\")",
+        "status": "fail",
+        "note": "PermissionError: read-only directory",
+        "start": 0,
+        "dur": 22
+      },
+      {
+        "agent": "pfti",
+        "call": "signature: write_file(dir=/data/out, cause=read_only)",
+        "status": "info",
+        "note": "stored in shared failure memory",
+        "start": 24,
+        "dur": 8
+      },
+      {
+        "agent": "agent-b",
+        "call": "write_file(\"/data/out/summary.csv\")",
+        "status": "hold",
+        "note": "held once: a peer hit read_only on /data/out",
+        "start": 36,
+        "dur": 10
+      },
+      {
+        "agent": "agent-b",
+        "call": "write_file(\"/tmp/out/summary.csv\")",
+        "status": "ok",
+        "note": "200 ok, no repeated failure",
+        "start": 50,
+        "dur": 18
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "pfti",
+      "title": "PFTI: agents that warn each other about failures",
+      "short": "PFTI",
+      "org": "CSULB research",
+      "when": "2026",
+      "tags": [
+        "agents"
+      ],
+      "featured": true,
+      "summary": "A runtime layer that turns one agent's tool failure into a warning for the next agent about to make the same mistake.",
+      "metric": {
+        "value": "56 → 3",
+        "label": "repeated peer failures in one comparison"
+      },
+      "problem": "Agents in a multi-agent LLM system keep separate conversation histories, so when one agent tries to write to a read-only directory, its teammates go on to try the same thing. Each repeat wastes tokens, time and task success.",
+      "built": [
+        "Python middleware that sits between agents and their tools and intercepts every call.",
+        "On failure, it extracts a resource-normalized, cause-aware predicate signature and keeps it in a shared failure memory. Input-specific errors stay private to the agent that hit them.",
+        "Before a teammate's call, symbolic matching checks for a known failure. A match holds the call once and returns a warning through the normal tool-result channel, so the agent can still decide to go ahead.",
+        "Warnings expire adaptively (16 steps, doubling up to 128) and are invalidated when the obstacle is resolved.",
+        "A custom harness with six simulated tools and a hidden-world oracle, run locally on Ollama with Qwen 2.5 (3B, 7B, 14B) and Llama 3.1 8B over OpenAI-compatible function calling."
+      ],
+      "results": [
+        "2,016 experimental runs; repeated failures fell from 56 to 3 in one comparison.",
+        "Strict-task completions rose from 28 to 54 of 96.",
+        "On real Who&When multi-agent logs, same-error recurrence dropped from 57% to 44%.",
+        "About 7% token overhead. Analyzed with task-level bootstrap, randomization tests and a mixed-effects model."
+      ],
+      "stack": [
+        "Python",
+        "Ollama",
+        "Qwen 2.5",
+        "Llama 3.1",
+        "PyTest",
+        "pandas",
+        "SciPy"
+      ],
+      "note": "Research with Prof. Hailu, prepared for the NeurIPS 2026 BiAlign Workshop (Dynamic Alignment in Human-AI Coupled Systems)."
+    },
+    {
+      "id": "rci",
+      "title": "An AI first responder for production incidents",
+      "short": "Root-cause agent",
+      "org": "Ancestry",
+      "when": "2026",
+      "tags": [
+        "agents",
+        "reliability"
+      ],
+      "featured": true,
+      "summary": "A planner agent and about 40 specialist analyzers investigate an alert in parallel and return an evidence-backed probable root cause.",
+      "metric": {
+        "value": "~40",
+        "label": "analyzer configs, run in parallel stages"
+      },
+      "problem": "New Relic tells you something is wrong. Finding out why means an engineer clicking through services, databases, deploys and logs while an incident is open.",
+      "built": [
+        "A multi-agent investigation framework on Claude and the Strands Agents SDK. A planner picks from about 40 analyzer configurations (service latency, database spans, EKS, Lambda, deploy events and more) that query New Relic through MCP.",
+        "A plan, execute, observe, re-plan loop with a cap on stages to bound latency, tokens and cost. Running analyzers in parallel keeps wall time close to the slowest one.",
+        "A Python orchestrator that validates every plan (analyzer exists, target authorized, parameters present, budgets) before anything runs.",
+        "SQS-fed FastAPI workers on EKS with stage checkpoints in S3 and state in MySQL. A Kubernetes PreStop hook requeues work, so a terminated pod resumes from its last completed stage.",
+        "Slack and Next.js front ends with live progress over WebSockets."
+      ],
+      "results": [
+        "Investigations come back as evidence plus a probable cause for an engineer to validate. Nothing is changed in production automatically.",
+        "Recoverable execution means a pod restart does not repeat model and telemetry calls."
+      ],
+      "stack": [
+        "Claude",
+        "Strands Agents",
+        "MCP",
+        "New Relic",
+        "FastAPI",
+        "SQS",
+        "EKS",
+        "MySQL",
+        "S3",
+        "OpenTelemetry"
+      ]
+    },
+    {
+      "id": "header-compliance",
+      "title": "Header-propagation auditing in GitHub CI",
+      "short": "Header auditing",
+      "org": "Ancestry",
+      "when": "2026",
+      "tags": [
+        "agents",
+        "reliability"
+      ],
+      "featured": true,
+      "summary": "A CI check that proves request and tenant headers actually reach outbound calls, using code graphs first and an LLM only when it's ambiguous.",
+      "metric": {
+        "value": "60%",
+        "label": "less review time across 1,000+ repos"
+      },
+      "problem": "Grep can't decide compliance. A service may never mention x-request-id because shared middleware propagates it, and finding the string doesn't prove it reaches an outbound request.",
+      "built": [
+        "Tree-sitter parsing with language-specific .scm queries to extract functions, imports, calls, HTTP clients, middleware and header operations.",
+        "A SQLite code graph of symbols and call edges, updated incrementally from the git diff, to compute the blast radius of a change.",
+        "Deterministic Python rules for clear cases; an LLM sees only the relevant snippets and graph evidence for indirect propagation through shared middleware.",
+        "Source-linked PR comments and CI checks, with Langfuse for evaluation and regression tracking.",
+        "Reports served by a containerized, read-only Lambda API shipped through Harness, Kaniko, ECR, Serverless Framework and Terraform."
+      ],
+      "results": [
+        "Review time down 60% across 1,000+ customer-facing repositories, on a design built for 10,000+.",
+        "Fast PR checks: only changed symbols are re-analyzed."
+      ],
+      "stack": [
+        "Python",
+        "tree-sitter",
+        "SQLite",
+        "GitHub Actions",
+        "Langfuse",
+        "AWS Lambda",
+        "Terraform",
+        "Harness"
+      ]
+    },
+    {
+      "id": "pii",
+      "title": "PII detection in production logs, without the noise",
+      "short": "PII detection",
+      "org": "Ancestry",
+      "when": "2026",
+      "tags": [
+        "agents",
+        "data"
+      ],
+      "featured": true,
+      "summary": "Redesigned a model-first PII classifier into a hybrid pipeline: dedupe, rules, then models only where judgment is needed.",
+      "metric": {
+        "value": "95%+",
+        "label": "fewer false-positive detections"
+      },
+      "problem": "The old classifier flagged GUIDs, trace IDs and hashes as PII. That buried real findings and wasted inference, but values couldn't simply be suppressed by format, because a UUID can be a customer identifier.",
+      "built": [
+        "Go ingestion from New Relic, CloudWatch and SQL that canonicalizes and groups about 50M daily log events into about 50K unique records.",
+        "Field-aware deterministic rules ahead of BERT entity detection; Azure OpenAI only for ambiguous semantic cases.",
+        "Ambiguous values are preserved, and a validation API with known sensitive fixtures guards against missed PII.",
+        "Daily runs on EventBridge and AWS Batch, results in MySQL, monitored in CloudWatch and Grafana."
+      ],
+      "results": [
+        "95%+ fewer false-positive records, measured with before and after SQL counts.",
+        "Much less unnecessary model inference."
+      ],
+      "stack": [
+        "Go",
+        "Python",
+        "BERT",
+        "Azure OpenAI",
+        "AWS Batch",
+        "EventBridge",
+        "MySQL",
+        "Grafana"
+      ]
+    },
+    {
+      "id": "knowledgebot",
+      "title": "KnowledgeBot: a customer-facing insurance RAG assistant",
+      "short": "KnowledgeBot",
+      "org": "ICICI Lombard",
+      "when": "2023–24",
+      "tags": [
+        "agents"
+      ],
+      "featured": true,
+      "summary": "Grounded answers about coverage, exclusions and claims, with PII and prompt-injection scanning on the way in and out.",
+      "metric": {
+        "value": "80%",
+        "label": "faster time-to-answer, ~2–3K queries a day"
+      },
+      "problem": "Care-center calls were dominated by policy questions whose answers were spread across wordings, manuals and FAQs. Customers also paste claim numbers and vehicle registrations into questions that don't need them.",
+      "built": [
+        "LangChain retrieval over product-specific FAISS indexes, with parent-child chunks (children find the clause, parents give context) and re-ranking.",
+        "LLM Guard input scanners with custom recognizers for claim numbers, policy IDs and vehicle registrations, plus prompt-injection and secrets checks; an output scanner redacts or blocks sensitive text.",
+        "Document-level access control enforced outside the model, and routing of live claim-status questions to an authenticated handoff.",
+        "RAGAS evaluation on sanitized traces, with real failures promoted into the regression set."
+      ],
+      "results": [
+        "About 80% faster time-to-answer at roughly 2,000 to 3,000 queries a day.",
+        "Around 5% higher engagement and lower care-center call volume."
+      ],
+      "stack": [
+        "Python",
+        "LangChain",
+        "FAISS",
+        "Azure OpenAI",
+        "LLM Guard",
+        "RAGAS",
+        "Redis",
+        "MongoDB Atlas"
+      ]
+    },
+    {
+      "id": "hr-bot",
+      "title": "From LUIS intents to a governed LLM HR assistant",
+      "short": "HR assistant",
+      "org": "ICICI Lombard",
+      "when": "2023–24",
+      "tags": [
+        "agents"
+      ],
+      "featured": true,
+      "summary": "A Teams chatbot where the LLM only routes requests; typed schemas, identity and policy decide what actually runs.",
+      "metric": {
+        "value": "65% → 92%",
+        "label": "first-attempt success, 5,000+ monthly users"
+      },
+      "problem": "The LUIS bot broke on ordinary phrasing, every new flow took weeks, and some state-changing calls could be made with nothing but an employee ID in a GET request.",
+      "built": [
+        "A TypeScript orchestrator on the Teams SDK where the LLM maps a message to a canonical action (apply leave, view payslip, raise ticket) as JSON.",
+        "Zod schemas, an action allow-list and business-rule checks validate every action; mutations need user confirmation.",
+        "Identity comes from Entra ID on-behalf-of tokens, never from prompt text. RBAC in the orchestrator and API Management, POST-only mutations with idempotency keys, secrets in Key Vault.",
+        "DeepEval golden sets, contract tests and prompt regression tests as a pull-request gate; shadow mode against LUIS, then a feature-flagged ramp."
+      ],
+      "results": [
+        "First-attempt success from about 65% to 92%; abandonment from about 30% to 11%.",
+        "New flows in 3 to 5 days instead of 3 to 4 weeks, and the impersonation gap closed."
+      ],
+      "stack": [
+        "TypeScript",
+        "Teams SDK",
+        "Azure OpenAI",
+        "Zod",
+        "Entra ID",
+        "API Management",
+        "DeepEval",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "Observability governance across 5,000+ stacks",
+      "short": "Governance sweep",
+      "org": "Ancestry",
+      "when": "2026",
+      "tags": [
+        "agents",
+        "reliability"
+      ],
+      "summary": "A weekly multi-agent sweep that checks each service is instrumented, reporting, and covering the endpoints its code exposes.",
+      "metric": {
+        "value": "5,000+",
+        "label": "application stacks audited"
+      },
+      "problem": "Instrumentation drifts: a dependency gets dropped, an app is renamed, an agent is installed but silent. Manual audits across thousands of repositories don't scale.",
+      "built": [
+        "A planner classifies each stack and dispatches specialists (repo scanner, New Relic query, Lambda and browser checkers); a reasoner reconciles the evidence into PASS or WARN with file-level fixes.",
+        "Endpoint extraction that unions CodeGraph static analysis with Claude Sonnet, catching routes either approach misses alone.",
+        "Model tiering (Haiku for simple checks, Sonnet for reasoning, plain code for boolean checks) and prompt caching to cut projected LLM spend.",
+        "Runs on EventBridge, AWS Batch and Fargate with bounded concurrency, per-stack timeouts and failure isolation; reports to S3 and a weekly Slack digest."
+      ],
+      "results": [
+        "Advisory by design: a governance outage can never block a deploy.",
+        "Repo-identity resolution removed a class of false warnings."
+      ],
+      "stack": [
+        "Python",
+        "Claude Haiku",
+        "Claude Sonnet",
+        "New Relic",
+        "AWS Batch",
+        "Fargate",
+        "EventBridge"
+      ]
+    },
+    {
+      "id": "cpu",
+      "title": "A CPU right-sizing agent that checks before it cuts",
+      "short": "CPU right-sizing",
+      "org": "Ancestry",
+      "when": "2026",
+      "tags": [
+        "agents",
+        "reliability"
+      ],
+      "summary": "A headless Kiro agent that reads telemetry, deploy config and code to say whether wasted CPU is a platform problem, a code problem, or both.",
+      "metric": {
+        "value": "Hundreds",
+        "label": "of repos analyzed per batch run"
+      },
+      "problem": "Low CPU doesn't automatically mean downsize. It can be over-provisioning, single-process Node.js on several vCPUs, I/O-bound waiting, or JVM startup bursts that minute-level sampling misses.",
+      "built": [
+        "A Kiro agent with skills, steering and hooks that pulls seven days of New Relic telemetry over MCP and reads each service's Harness deploy config.",
+        "Code scanning for thread and connection pools, blocking calls and runtime settings, with every finding cited to a file and line.",
+        "Checks for ALB idle timeout versus keep-alive settings, graceful shutdown and deregistration delay, which cause HTTP 502s when CPU is cut.",
+        "Python batch tooling for repo resolution, idempotent metric injection and consolidated CSV and HTML reports."
+      ],
+      "results": [
+        "Each service gets a verdict (platform-only, code-only or both) with estimated savings and 502 risks flagged."
+      ],
+      "stack": [
+        "Kiro",
+        "New Relic MCP",
+        "Python",
+        "Fargate",
+        "EKS",
+        "Java",
+        "Node.js"
+      ]
+    },
+    {
+      "id": "genomic",
+      "title": "3× faster genomic CNN inference",
+      "short": "Genomic inference",
+      "org": "Ancestry",
+      "when": "2026",
+      "tags": [
+        "ml"
+      ],
+      "summary": "Took a genomic classifier from eager PyTorch to TorchScript and ONNX Runtime behind an async, privacy-safe API.",
+      "metric": {
+        "value": "180 → 60 ms",
+        "label": "average inference latency"
+      },
+      "problem": "A CNN genomic classifier ran in eager mode with Python in the loop for every operation, which capped throughput per worker.",
+      "built": [
+        "TorchScript tracing, then ONNX export (opset 17, dynamic batch axis) with one ONNX Runtime session loaded at startup.",
+        "Warmed-up P95 and P99 benchmarks and PyTorch-to-ONNX parity checks before release.",
+        "An async, Dockerized FastAPI endpoint with Pydantic validation that never logs or echoes raw sequences."
+      ],
+      "results": [
+        "Average latency from about 180 ms to 60 ms, roughly 5.5 to 16.6 requests a second per worker."
+      ],
+      "stack": [
+        "PyTorch",
+        "TorchScript",
+        "ONNX Runtime",
+        "FastAPI",
+        "Pydantic",
+        "Docker"
+      ]
+    },
+    {
+      "id": "scia",
+      "title": "A supply chain assistant that answers with governed dashboards",
+      "short": "Supply chain assistant",
+      "org": "Amazon",
+      "when": "2025",
+      "tags": [
+        "agents",
+        "data"
+      ],
+      "summary": "Planners type messy questions; Claude on Bedrock picks the right approved QuickSight visual and filters, checked before anything renders.",
+      "metric": {
+        "value": "65%",
+        "label": "faster time-to-insight"
+      },
+      "problem": "Planners had dozens of dashboards and had to know exactly which sheet, visual and filters to use, while writing things like \"vvc trnd west cost nxt 6 mnths\".",
+      "built": [
+        "Two Bedrock (Claude Sonnet) calls: one normalizes the question and extracts intent, one chooses from retrieved, approved catalog entries and emits a strict JSON plan.",
+        "Metadata-driven RAG over a catalog of dashboards, visuals, metrics, synonyms and filters.",
+        "Ten deterministic checks on lineage, filters and user permissions before a visual is embedded under row-level security; anything unclear becomes a clarifying question."
+      ],
+      "results": [
+        "Time-to-insight down 65%, with QuickSight kept as the source of truth."
+      ],
+      "stack": [
+        "Amazon Bedrock",
+        "Claude Sonnet",
+        "QuickSight",
+        "Athena",
+        "Glue",
+        "S3"
+      ]
+    },
+    {
+      "id": "trino",
+      "title": "Ad-hoc SQL in minutes with Trino on EKS",
+      "short": "Trino on EKS",
+      "org": "Amazon",
+      "when": "2025",
+      "tags": [
+        "data",
+        "reliability"
+      ],
+      "summary": "Federated SQL over S3 and PostgreSQL for First-Mile analysts, tuned and hardened after a worker out-of-memory incident.",
+      "metric": {
+        "value": "< 2 min",
+        "label": "analyst query turnaround, down from hours"
+      },
+      "problem": "Analysts waited on scheduled ETL to answer questions about shipments, facilities and lanes.",
+      "built": [
+        "Trino deployed on Amazon EKS with Helm over Glue-cataloged S3 and federated PostgreSQL, using IAM roles for service accounts instead of static keys.",
+        "Partitioning, Parquet compaction, predicate pushdown and join tuning guided by EXPLAIN ANALYZE.",
+        "Traced a worker OOM to a redistributed large join, fixed it with a broadcast join and resource groups, and published join guidelines."
+      ],
+      "results": [
+        "Common analyst queries went from hours of waiting to under two minutes."
+      ],
+      "stack": [
+        "Trino",
+        "Amazon EKS",
+        "Helm",
+        "S3",
+        "Glue",
+        "PostgreSQL",
+        "Parquet"
+      ]
+    },
+    {
+      "id": "fraud",
+      "title": "MLOps for motor fraud models",
+      "short": "Fraud MLOps",
+      "org": "ICICI Lombard",
+      "when": "2023–24",
+      "tags": [
+        "ml",
+        "reliability"
+      ],
+      "summary": "The train, gate, shadow, promote and roll back lifecycle for XGBoost fraud and theft models, with SHAP reason codes for investigators.",
+      "metric": {
+        "value": "50%",
+        "label": "less manual claim review"
+      },
+      "problem": "Fraud models scored claims for investigators, but releases were manual and degradation was found late. At around 2% fraud prevalence, accuracy is a misleading metric.",
+      "built": [
+        "Azure ML pipelines with MLflow lineage and a model registry; PyTest gates in GitHub Actions compare candidates against thresholds and the production model.",
+        "Shadow releases on live claims and drift monitoring (PSI, KS, Jensen-Shannon) with rollback to the last stable version.",
+        "SHAP reason codes and Low, Medium and High risk bands for human review, never automatic denial."
+      ],
+      "results": [
+        "Manual claim review down 50% and model degradation incidents down 40%."
+      ],
+      "stack": [
+        "XGBoost",
+        "SHAP",
+        "Azure ML",
+        "MLflow",
+        "PyTest",
+        "GitHub Actions",
+        "Azure Functions"
+      ],
+      "note": "I built the lifecycle pipeline; data scientists owned feature experimentation."
+    },
+    {
+      "id": "akamai",
+      "title": "Moving a multi-domain web estate to Akamai",
+      "short": "Akamai migration",
+      "org": "CloudFronts",
+      "when": "2020–23",
+      "tags": [
+        "reliability"
+      ],
+      "summary": "Migrated a U.S. smart-electronics client from Azure Front Door to Akamai with staged validation and four levels of rollback.",
+      "metric": {
+        "value": "4",
+        "label": "rollback levels, from one rule to DNS"
+      },
+      "problem": "Dozens of country, product and campaign domains depended on redirects, rewrites, caching and WAF rules that all had to keep working through a CDN switch.",
+      "built": [
+        "Rebuilt redirects and rewrites as Edge Redirector and Forward Rewrite Cloudlets, collapsing multi-hop chains into single 301s.",
+        "Cache classes for static, short-lived and personalized content with tuned cache keys and TTLs.",
+        "WAF rules validated in staging, with false positives fixed by narrowly scoped exceptions rather than disabling rules. A regression matrix caught a regex that would have hijacked support pages.",
+        "DNS cutover with lowered TTLs, synthetic journeys and rollback by Cloudlet, property version, security policy or DNS."
+      ],
+      "results": [
+        "Finer redirect and cache control, centralized security policy, and a launch with a tested way back at every layer."
+      ],
+      "stack": [
+        "Akamai",
+        "Azure Front Door",
+        "Cloudlets",
+        "WAF",
+        "DNS"
+      ]
+    },
+    {
+      "id": "integration",
+      "title": "Event-driven CRM and ERP integration",
+      "short": "CRM/ERP integration",
+      "org": "CloudFronts",
+      "when": "2020–23",
+      "tags": [
+        "data"
+      ],
+      "summary": "Connected Salesforce and Dynamics 365 to SAP, Business Central and NAV, from lead to invoice, with messaging that survives outages.",
+      "metric": {
+        "value": "40%",
+        "label": "lower integration costs"
+      },
+      "problem": "Leads, quotes, orders, invoices, projects and time entries had to flow between CRM and ERP systems that went down, sent duplicates and disagreed on formats.",
+      "built": [
+        "Java Spring Boot services and C# Azure Functions over Service Bus and RabbitMQ, behind API Management.",
+        "Idempotent consumers, dead-letter queues, retries with exponential backoff and correlation IDs that trace one transaction across systems.",
+        "Staged CI/CD for zero-downtime releases and Power BI dashboards for integration failures and data freshness."
+      ],
+      "results": [
+        "Costs down 40%; an ERP outage leaves orders queued for retry instead of lost."
+      ],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "C#",
+        "Azure Functions",
+        "Service Bus",
+        "RabbitMQ",
+        "API Management"
+      ]
+    }
+  ],
+  "caseTags": [
+    {
+      "id": "agents",
+      "label": "Agents & LLMs"
+    },
+    {
+      "id": "reliability",
+      "label": "Reliability & observability"
+    },
+    {
+      "id": "data",
+      "label": "Data platforms"
+    },
+    {
+      "id": "ml",
+      "label": "ML systems"
+    }
+  ],
+  "experience": [
+    {
+      "role": "AI Researcher (part-time)",
+      "org": "California State University, Long Beach",
+      "place": "Long Beach, CA",
+      "start": "Sep 2026",
+      "end": "Present",
+      "summary": "Multi-agent LLM reliability: symbolic runtime safeguards that share failure evidence between agents.",
+      "highlights": [
+        "Developing PFTI, a tool-call middleware that turns failures into auditable predicate signatures and warns peer agents before risky actions; repeated failures fell from 56 to 3 in one comparison."
+      ],
+      "cases": [
+        "pfti"
+      ],
+      "orgShort": "CSULB"
+    },
+    {
+      "role": "Software Engineer Intern, Observability",
+      "org": "Ancestry",
+      "place": "Lehi, UT",
+      "start": "Feb 2026",
+      "end": "Sep 2026",
+      "summary": "Agentic tooling for observability, compliance and cost on a multi-cluster EKS platform, plus a seat in the production on-call rotation.",
+      "highlights": [
+        "Implemented a multi-agent root-cause investigation platform with Claude, Strands Agents and New Relic MCP, run by SQS-fed workers on EKS that resume from checkpoints.",
+        "Built a GitHub CI auditor for request and tenant header propagation using tree-sitter and a SQLite code graph, cutting review time 60% across 1,000+ repos.",
+        "Redesigned production PII log detection into a Go, rules, BERT and LLM hybrid, cutting false-positive detections 95%+.",
+        "Cut genomic CNN inference latency 3× with TorchScript and ONNX Runtime.",
+        "Served on call for the web delivery path: Cloudflare, F5 BIG-IP, Adobe Experience Manager and Akamai."
+      ],
+      "cases": [
+        "rci",
+        "header-compliance",
+        "pii",
+        "governance",
+        "cpu",
+        "genomic"
+      ]
+    },
+    {
+      "role": "Business Intelligence Engineering Intern",
+      "org": "Amazon",
+      "place": "Bellevue, WA",
+      "start": "May 2025",
+      "end": "Aug 2025",
+      "summary": "Data pipelines, experimentation and an LLM assistant for First-Mile operations.",
+      "highlights": [
+        "Built a labor-optimization ETL on Spark and Redshift that turns shift schedules into hourly forecasts, reducing staffing variance 18% at the pilot site.",
+        "Led the First-Mile pre-bagging pilot's A/B tests and ELT: 25% fewer mis-sorts and 9% better truck fill.",
+        "Built a supply chain assistant on Bedrock and QuickSight that cut time-to-insight 65%.",
+        "Deployed Trino on EKS and cut analyst query turnaround from hours to under two minutes."
+      ],
+      "cases": [
+        "scia",
+        "trino"
+      ]
+    },
+    {
+      "role": "Software Developer, Research Assistant",
+      "org": "Institutional Research & Analytics, CSULB",
+      "place": "Long Beach, CA",
+      "start": "Dec 2024",
+      "end": "Feb 2026",
+      "summary": "Student-success analytics, lakehouse pipelines and models for the university.",
+      "highlights": [
+        "Built a WCAG 2.2-aligned analytics platform where Pydantic AI and Azure OpenAI produce validated query plans compiled to parameterized Databricks SQL, cutting analyst turnaround from 30 minutes to 20 seconds.",
+        "Built Scala Spark pipelines ingesting 20+ GB a day of Census, IRS and USPS data into Delta Lake, cutting ingestion time 60%.",
+        "Reduced admissions-model bias 14% (equal opportunity difference) without losing AUC, and improved dropout-risk F1 by 20%."
+      ],
+      "cases": [],
+      "orgShort": "CSULB"
+    },
+    {
+      "role": "Software Engineer, Data & ML",
+      "org": "ICICI Lombard",
+      "place": "Mumbai, India",
+      "start": "Jan 2023",
+      "end": "Aug 2024",
+      "summary": "Streaming and batch insurance data, fraud MLOps and governed LLM assistants.",
+      "highlights": [
+        "Built a streaming and batch data platform on Databricks and Delta Lake, cutting batch runtime from 6 to 2.5 hours and reporting lag by 2 days.",
+        "Built the MLOps lifecycle for XGBoost fraud models, cutting manual claim review 50%.",
+        "Built KnowledgeBot, a customer RAG assistant that cut time-to-answer 80%.",
+        "Modernized a Teams HR chatbot into a TypeScript LLM orchestrator, lifting first-attempt success from 65% to 92%."
+      ],
+      "cases": [
+        "knowledgebot",
+        "hr-bot",
+        "fraud"
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "org": "CloudFronts Technologies",
+      "place": "Jersey City, NJ (remote)",
+      "start": "Aug 2020",
+      "end": "Jan 2023",
+      "summary": "Integrations, data migrations and edge delivery for Microsoft partner clients.",
+      "highlights": [
+        "Built event-driven CRM-to-ERP integrations in Java and C# with idempotent consumers and dead-letter queues, cutting costs 40%.",
+        "Migrated 100+ on-premises SQL Server systems to Azure Data Factory, Lakehouse and Power BI, reducing VM costs 45%.",
+        "Served as designated responsible individual for production data services, leading a 10-engineer on-call rotation."
+      ],
+      "cases": [
+        "integration",
+        "akamai"
+      ],
+      "orgShort": "CloudFronts"
+    }
+  ],
+  "projectTags": [
+    {
+      "id": "llm",
+      "label": "LLMs & agents"
+    },
+    {
+      "id": "serving",
+      "label": "ML serving"
+    },
+    {
+      "id": "data",
+      "label": "Data"
+    },
+    {
+      "id": "backend",
+      "label": "Backend"
+    },
+    {
+      "id": "vision",
+      "label": "Vision & ML"
+    }
+  ],
+  "projects": [
+    {
+      "repo": "llama3-finetuning-and-evaluation",
+      "name": "Llama 3 fine-tuning and evaluation",
+      "tags": [
+        "llm"
+      ],
+      "description": "QLoRA fine-tuning of Llama-3.2-1B-Instruct for dialogue summarization with completion-only training, scored with ROUGE and BERTScore and served through vLLM.",
+      "stack": [
+        "PyTorch",
+        "TRL",
+        "PEFT",
+        "vLLM"
+      ]
+    },
+    {
+      "repo": "Efficiently-train-LLMs-with-LoRA-and-Hugging_Face",
+      "name": "An 11B model on a single GPU",
+      "tags": [
+        "llm"
+      ],
+      "description": "Fine-tuned FLAN-T5-XXL for summarization on one GPU with LoRA adapters and int-8 quantization, about 8× less VRAM than full fine-tuning.",
+      "stack": [
+        "PyTorch",
+        "LoRA",
+        "Hugging Face"
+      ]
+    },
+    {
+      "repo": "FinReport-AI",
+      "name": "FinReport AI",
+      "tags": [
+        "llm",
+        "data"
+      ],
+      "description": "A RAG question-answering system over SEC filings and financial news, with a Flask API for model selection and prompt tuning.",
+      "stack": [
+        "Flask",
+        "Transformers",
+        "PostgreSQL",
+        "Docker"
+      ]
+    },
+    {
+      "repo": "yahoo-finance-mcp-server",
+      "name": "Yahoo Finance MCP server",
+      "tags": [
+        "llm"
+      ],
+      "description": "Gives Claude Desktop live quotes, price history and multi-stock comparison through Model Context Protocol tools.",
+      "stack": [
+        "Python",
+        "MCP",
+        "yfinance"
+      ]
+    },
+    {
+      "repo": "github-mcp-server-py",
+      "name": "GitHub MCP server",
+      "tags": [
+        "llm",
+        "backend"
+      ],
+      "description": "Exposes the GitHub API to any MCP client as typed tools for repositories, files and users.",
+      "stack": [
+        "Python",
+        "MCP",
+        "GitHub API"
+      ]
+    },
+    {
+      "repo": "RAGAS-evaluate-Retrieval-Augmented-Generation-systems",
+      "name": "RAG evaluation with RAGAS",
+      "tags": [
+        "llm"
+      ],
+      "description": "Baseline faithfulness, answer relevancy and context precision scores for iterating on a retrieval pipeline.",
+      "stack": [
+        "Python",
+        "RAGAS"
+      ]
+    },
+    {
+      "repo": "Scaling-PyTorch-model-on-FastAPI",
+      "name": "Scaling PyTorch on FastAPI",
+      "tags": [
+        "serving",
+        "backend"
+      ],
+      "description": "CPU-optimized model serving, benchmarked across batch sizes and concurrency to find the best p99 latency under load.",
+      "stack": [
+        "PyTorch",
+        "FastAPI"
+      ]
+    },
+    {
+      "repo": "gobench",
+      "name": "gobench",
+      "tags": [
+        "backend"
+      ],
+      "description": "The same REST API in Go, Node.js and Python under identical load. Go (Gin) delivered 4.6× the throughput of FastAPI at 100 concurrent users.",
+      "stack": [
+        "Go",
+        "Node.js",
+        "FastAPI",
+        "Docker"
+      ]
+    },
+    {
+      "repo": "k8s-task-api",
+      "name": "Kubernetes task API",
+      "tags": [
+        "backend"
+      ],
+      "description": "A FastAPI service containerized and deployed to Kubernetes with Deployment and Service manifests, scaled across replicas.",
+      "stack": [
+        "FastAPI",
+        "Docker",
+        "Kubernetes"
+      ]
+    },
+    {
+      "repo": "Azure-Real-Time-Weather-Analytics-Alerting-System",
+      "name": "Real-time weather analytics on Azure",
+      "tags": [
+        "data"
+      ],
+      "description": "Live weather data through Event Hubs, Stream Analytics and Data Lake into Fabric and Power BI, with alerting.",
+      "stack": [
+        "Event Hubs",
+        "Stream Analytics",
+        "Fabric",
+        "Power BI"
+      ]
+    },
+    {
+      "repo": "TensorFlow-Federated-Learning-Project",
+      "name": "Federated learning on EMNIST",
+      "tags": [
+        "vision"
+      ],
+      "description": "Federated Averaging across 10 decentralized clients without sharing raw data, with non-IID analysis per client.",
+      "stack": [
+        "TensorFlow Federated",
+        "TensorBoard"
+      ]
+    },
+    {
+      "repo": "Car-Damage-Detection",
+      "name": "Car damage detection",
+      "tags": [
+        "vision"
+      ],
+      "description": "YOLOv8 detection and severity scoring for dents, scratches and cracks, feeding a repair-cost estimate.",
+      "stack": [
+        "YOLOv8",
+        "OpenCV"
+      ]
+    },
+    {
+      "repo": "credit-card-fraud-detection-isolation-forest",
+      "name": "Fraud detection with Isolation Forest",
+      "tags": [
+        "vision",
+        "data"
+      ],
+      "description": "Unsupervised anomaly detection on highly imbalanced transactions, tuned and evaluated on precision-recall.",
+      "stack": [
+        "scikit-learn"
+      ]
+    },
+    {
+      "repo": "netflix-clone-mern",
+      "name": "MovieHub",
+      "tags": [
+        "backend"
+      ],
+      "description": "A full-stack movie discovery app with JWT auth, an Express API, MongoDB and a React front end.",
+      "stack": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js"
+      ],
+      "demo": "https://netflix-clone-mern-three.vercel.app/"
+    }
+  ],
+  "openSource": [
+    {
+      "project": "NVIDIA Cloud Functions CLI",
+      "title": "Found a unit test that hung on an SSH host-key prompt",
+      "body": "A test cloned a fake repository over real SSH, so on machines without github.com in known_hosts, go test hung. CI hid it because SSH fails fast without a terminal. I reproduced it in a fresh Codespace and proposed a fix; maintainers shipped one in nvcf-cli v1.27.4.",
+      "url": "https://github.com/dsx-ai-factory/nvcf/issues/3630",
+      "label": "Issue #3630"
+    },
+    {
+      "project": "NVIDIA Cloud Functions CLI",
+      "title": "Reported five places where the docs and the CLI disagreed",
+      "body": "Nonexistent commands in the README and load-testing guide, missing kubectl and Helm version floors the CLI enforces, and broken links in component READMEs.",
+      "url": "https://github.com/dsx-ai-factory/nvcf/issues/3625",
+      "label": "Issue #3625 and others"
+    },
+    {
+      "project": "RAGAS",
+      "title": "Reported a footer link pointing to the wrong repository",
+      "body": "The website's GitHub link sent visitors to the wrong place; fixed in a linked pull request.",
+      "url": "https://github.com/vibrantlabsai/ragas/issues/2762",
+      "label": "Issue #2762"
+    },
+    {
+      "project": "Langfuse docs",
+      "title": "Reported Colab notebooks that didn't render on GitHub",
+      "body": "Broken notebook rendering broke code references linked from the documentation site.",
+      "url": "https://github.com/langfuse/langfuse-docs/issues/3027",
+      "label": "Issue #3027"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "TypeScript",
+        "Java",
+        "Go",
+        "SQL",
+        "Scala",
+        "C#",
+        "C++",
+        "Bash"
+      ]
+    },
+    {
+      "group": "Agents & LLMs",
+      "items": [
+        "Claude",
+        "Azure OpenAI",
+        "Amazon Bedrock",
+        "MCP",
+        "Strands Agents",
+        "LangChain",
+        "LangGraph",
+        "Pydantic AI",
+        "Ollama",
+        "vLLM",
+        "LoRA / QLoRA",
+        "FAISS",
+        "LLM Guard",
+        "RAGAS",
+        "DeepEval",
+        "Langfuse"
+      ]
+    },
+    {
+      "group": "Machine learning",
+      "items": [
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "XGBoost",
+        "LightGBM",
+        "Hugging Face",
+        "TorchScript",
+        "ONNX Runtime",
+        "SHAP",
+        "MLflow",
+        "Azure ML"
+      ]
+    },
+    {
+      "group": "Data platforms",
+      "items": [
+        "Spark",
+        "Databricks",
+        "Delta Lake",
+        "Kafka",
+        "Trino",
+        "Airflow",
+        "Azure Data Factory",
+        "Redshift",
+        "Glue",
+        "PostgreSQL",
+        "MySQL",
+        "Cosmos DB",
+        "Redis"
+      ]
+    },
+    {
+      "group": "Cloud & infrastructure",
+      "items": [
+        "AWS",
+        "Azure",
+        "Kubernetes (EKS, AKS)",
+        "Docker",
+        "Helm",
+        "Terraform",
+        "Serverless Framework",
+        "Lambda",
+        "AWS Batch",
+        "Harness",
+        "GitHub Actions",
+        "ArgoCD"
+      ]
+    },
+    {
+      "group": "Reliability & edge",
+      "items": [
+        "New Relic",
+        "OpenTelemetry",
+        "Grafana",
+        "Prometheus",
+        "CloudWatch",
+        "On-call",
+        "Cloudflare",
+        "Akamai",
+        "F5 BIG-IP",
+        "API Management"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "MS, Information Systems (AI/ML)",
+      "school": "California State University, Long Beach",
+      "when": "2024–2026",
+      "detail": "Coursework in machine learning, deep learning, NLP, big data systems, statistical methods and responsible AI."
+    },
+    {
+      "degree": "BE, Computer Engineering",
+      "school": "University of Mumbai (St. Francis Institute of Technology)",
+      "when": "2016–2020",
+      "detail": "Data structures and algorithms, operating systems, distributed systems, computer networks and compilers."
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Graduate Student Honors",
+      "where": "CSULB, 2026",
+      "body": "Selected from across the graduate program for academic excellence, professional achievement and contributions to the discipline."
+    },
+    {
+      "title": "Hackathon judge",
+      "where": "Hackniche 2.0, Google Developer Student Club, 2024",
+      "body": "Judged AI and cloud projects from 1,300+ participants on scalability, creativity and technical execution."
+    },
+    {
+      "title": "Llama Hackathon participant",
+      "where": "Meta, 2025",
+      "body": "Built WikiFace and fine-tuned Llama 3 on AWS p5 instances."
+    },
+    {
+      "title": "Speaker",
+      "where": "DynamicsCon 2021",
+      "body": "Presented a Microsoft Power Apps seminar for the Dynamics user community."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "NVIDIA-Certified Associate: AI Infrastructure and Operations",
+      "issuer": "NVIDIA",
+      "when": "2026",
+      "url": "https://credential.nvidia.com/b99d7979-697e-41b2-94b8-4306fc9f365d"
+    },
+    {
+      "name": "Azure Developer Associate (AZ-204)",
+      "issuer": "Microsoft",
+      "when": "2023",
+      "url": "https://www.credly.com/badges/fd380bb5-4950-4f97-8e8a-c435115260cf/public_url"
+    },
+    {
+      "name": "Azure Data Engineer Associate (DP-203)",
+      "issuer": "Microsoft",
+      "when": "2022",
+      "url": "https://www.credly.com/badges/c771887b-335f-437d-b7be-7d2e52e3c119/public_url"
+    },
+    {
+      "name": "Fabric Analytics Engineer Associate (DP-600)",
+      "issuer": "Microsoft",
+      "when": "2024",
+      "url": "https://learn.microsoft.com/en-in/users/jaisonm/credentials/397dbee3a3ab09d8"
+    },
+    {
+      "name": "Databricks Lakehouse Fundamentals",
+      "issuer": "Databricks",
+      "when": "2023",
+      "url": "https://credentials.databricks.com/1c8f683d-8721-4fbc-9c83-17d784a8052c"
+    },
+    {
+      "name": "AWS Academy Cloud Foundations",
+      "issuer": "AWS",
+      "when": "2024",
+      "url": "https://www.credly.com/badges/969e9ef8-f21e-4972-856b-3b64fa20ba09/linked_in_profile"
+    },
+    {
+      "name": "Build and Optimize Data Warehouses with BigQuery",
+      "issuer": "Google Cloud",
+      "when": "2022",
+      "url": "https://www.skills.google/public_profiles/0e114216-66e4-4a55-bbd0-e05516bcbe02/badges/2350781"
+    },
+    {
+      "name": "Google AI Specialization",
+      "issuer": "Google, Coursera",
+      "when": "",
+      "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/X1Z2YTWC39WU"
+    },
+    {
+      "name": "Dataiku Core Designer",
+      "issuer": "Dataiku",
+      "when": "2023",
+      "url": "https://verify.skilljar.com/c/ww5f8jca6ngj"
+    },
+    {
+      "name": "Azure AI Fundamentals (AI-900)",
+      "issuer": "Microsoft",
+      "when": "2021",
+      "url": "https://www.credly.com/badges/8a820bcd-e4ea-4d69-9761-bf46cd097a88/public_url"
+    },
+    {
+      "name": "Security, Compliance, and Identity Fundamentals (SC-900)",
+      "issuer": "Microsoft",
+      "when": "2022",
+      "url": "https://www.credly.com/badges/3d159c88-3314-44f2-a8a8-af93ed9dd2e5/public_url"
+    },
+    {
+      "name": "Azure Data Fundamentals (DP-900)",
+      "issuer": "Microsoft",
+      "when": "2021",
+      "url": "https://www.credly.com/badges/697a81e8-47be-4aab-99e3-8fdb852652cf/public_url"
+    },
+    {
+      "name": "Power Platform Fundamentals (PL-900)",
+      "issuer": "Microsoft",
+      "when": "2022",
+      "url": "https://www.credly.com/earner/earned/badge/37ad4357-1b97-4d75-b97e-862c5a7e3313"
+    },
+    {
+      "name": "Dynamics 365 Fundamentals CRM (MB-910)",
+      "issuer": "Microsoft",
+      "when": "",
+      "url": "https://www.credly.com/badges/cef4a77b-e4d5-4706-abc0-878f51429702/public_url"
+    },
+    {
+      "name": "AI From the Data Center to the Edge",
+      "issuer": "Intel",
+      "when": "2019",
+      "url": "https://www.credential.net/4c228e11-9cbc-491c-8c69-6a393ba6296c?key=54756f81f4eb1159fdbeb1ea895c4b72274ac3aae0e63cd24c019d28fd952d83"
+    }
+  ],
+  "moreCertifications": "Also: Azure Enterprise Data Analyst (DP-500), Customer Data Platform Specialty (MB-260), Azure Fundamentals (AZ-900), Dynamics 365 ERP Fundamentals (MB-920) and Career Essentials in Generative AI."
+}

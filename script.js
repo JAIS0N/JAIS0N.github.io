@@ -1,8 +1,9 @@
 /* ===============================
-   CLEANED + FINAL VERSION
+   CLEANED + STABLE VERSION
 ================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
+
   const body = document.body;
 
   /* =========================
@@ -11,45 +12,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const themeBtn = document.getElementById("theme-toggle");
   const themeIcon = themeBtn?.querySelector("i");
-  const siteLogo = document.getElementById("site-logo");
 
   const storedTheme = localStorage.getItem("portfolio-theme");
 
-  if (storedTheme === "light" || storedTheme === "dark") {
-    body.classList.remove("light", "dark");
+  // Default theme
+  if (storedTheme) {
     body.classList.add(storedTheme);
     updateIcon(storedTheme);
   } else {
-    body.classList.add("dark");
+    body.classList.add("dark"); // default
     updateIcon("dark");
   }
 
   function updateIcon(theme) {
     if (!themeIcon) return;
+
     themeIcon.classList.remove("fa-moon", "fa-sun");
     themeIcon.classList.add(theme === "dark" ? "fa-sun" : "fa-moon");
   }
 
-  function updateLogo() {
-    if (!siteLogo) return;
-    siteLogo.src = body.classList.contains("light")
-      ? "logo-dark.svg"
-      : "logo.svg";
-  }
-
-  updateLogo();
-
   themeBtn?.addEventListener("click", () => {
     const isDark = body.classList.contains("dark");
+
+    body.classList.toggle("dark", !isDark);
+    body.classList.toggle("light", isDark);
+
     const newTheme = isDark ? "light" : "dark";
-
-    body.classList.remove("light", "dark");
-    body.classList.add(newTheme);
-
     localStorage.setItem("portfolio-theme", newTheme);
 
     updateIcon(newTheme);
-    updateLogo();
   });
 
   /* =========================
@@ -57,22 +48,23 @@ document.addEventListener("DOMContentLoaded", () => {
   ========================== */
 
   const hamburgerBtn = document.getElementById("hamburger");
-  const navList = document.getElementById("nav-list");
+  const navList = document.querySelector(".nav__list");
   const hamburgerIcon = hamburgerBtn?.querySelector("i");
 
   hamburgerBtn?.addEventListener("click", () => {
-    const open = navList?.classList.toggle("open");
+    navList.classList.toggle("display-nav-list");
 
-    hamburgerBtn.setAttribute("aria-expanded", String(Boolean(open)));
+    const expanded = hamburgerBtn.getAttribute("aria-expanded") === "true";
+    hamburgerBtn.setAttribute("aria-expanded", String(!expanded));
 
     hamburgerIcon?.classList.toggle("fa-bars");
     hamburgerIcon?.classList.toggle("fa-times");
   });
 
-  // Close menu on link click
-  document.querySelectorAll(".nav__list a").forEach((link) => {
+  // Close nav when clicking link (mobile UX improvement)
+  document.querySelectorAll(".nav__list a").forEach(link => {
     link.addEventListener("click", () => {
-      navList?.classList.remove("open");
+      navList.classList.remove("display-nav-list");
       hamburgerBtn?.setAttribute("aria-expanded", "false");
       hamburgerIcon?.classList.add("fa-bars");
       hamburgerIcon?.classList.remove("fa-times");
@@ -85,15 +77,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const scrollBtn = document.querySelector(".scroll-top");
 
-  if (scrollBtn) scrollBtn.style.display = "none";
-
   window.addEventListener("scroll", () => {
-    if (!scrollBtn) return;
-    scrollBtn.style.display = window.scrollY > 500 ? "block" : "none";
+    if (window.scrollY > 500) {
+      scrollBtn.style.display = "block";
+    } else {
+      scrollBtn.style.display = "none";
+    }
   });
 
-  scrollBtn?.addEventListener("click", (e) => {
-    e.preventDefault();
+  scrollBtn?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
@@ -143,27 +135,4 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(typeRole, 600);
   }
 
-  /* =========================
-     CARD HOVER LIGHT EFFECT
-  ========================== */
-
-  document.querySelectorAll(".card").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
-    });
-  });
-
-  /* =========================
-     FOOTER YEAR
-  ========================== */
-
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
 });
